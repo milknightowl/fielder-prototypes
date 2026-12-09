@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0A1B33"/>
+  <svg x="290" y="220" width="152" height="190" viewBox="0 0 32 40">
+    <g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round">
+      <rect x="3" y="2.5" width="26" height="35" rx="3"/>
+      <path d="M10 2.5v7h12v-7"/>
+      <path d="M10 37.5v-7h12v7"/>
+      <path d="M3 20h26"/>
+      <circle cx="16" cy="20" r="4.8" fill="#0A1B33"/>
+    </g>
+  </svg>
+  <text x="478" y="360" font-family="Poppins, Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-3" fill="#FFFFFF">fielder</text>
+</svg>
