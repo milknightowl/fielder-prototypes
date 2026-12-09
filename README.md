@@ -6,7 +6,7 @@ Each prototype lives in its own folder under `prototypes/`, with an `index.html`
 
 ## Prototypes
 
-No prototypes yet. The first one will be listed here with a one line description.
+- [Connect an agent](prototypes/connect-agent/) - Fielder MCP connect page, with in-app pop-up examples
 
 ## Structure
 
