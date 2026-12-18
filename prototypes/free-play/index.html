@@ -212,6 +212,14 @@
   .slot.future{opacity:.6}
   .slot.selected{outline:3px solid #149a6b}
 
+
+  .time-label{font-weight:700;font-size:15px;margin:4px 0 12px}
+  .time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+  .time-grid button{border:1.5px solid #e3e8e5;background:#fff;border-radius:12px;min-height:50px;font-weight:600;font-size:14px;padding:10px 4px}
+  .time-grid button.has-post{border-color:#8fd3ae;background:#f4faf6;color:#0d5c3d}
+  .time-grid button.blocked{color:#b6c0ba;background:repeating-linear-gradient(45deg,#fff 0 7px,#f2f4f3 7px 14px);text-decoration:line-through;cursor:not-allowed}
+  .time-grid button.selected{background:#149a6b;border-color:#149a6b;color:#fff}
+  .warn{background:#fff7e0;border:1px solid #f0d48a;color:#6b5200;border-radius:12px;padding:13px 16px;line-height:1.55;font-size:14px;margin:0 0 20px}
   .composer{margin-top:20px;border-top:1px solid #eef1ef;padding-top:20px}
   .composer label{display:block;font-weight:700;font-size:14px;margin:0 0 8px}
   .composer input,.composer textarea{width:100%;border:1.5px solid #e3e8e5;border-radius:12px;font:inherit;font-size:16px;padding:12px 14px;margin-bottom:6px;color:#14201a}
@@ -320,7 +328,7 @@
       <div class="mini-legend">
         <span><i class="l-open"></i>Open</span>
         <span><i class="l-permit"></i>Permit in use</span>
-        <span><i class="l-pickup"></i>Pickup posted</span>
+        <span><i class="l-pickup"></i>Open play on Fielder</span>
       </div>
     </div>
 
@@ -391,7 +399,12 @@
     </div>
 
     <div id="timeStep" hidden>
-      <div class="slots" id="slotList"></div>
+      <p class="warn" id="farWarn" hidden>Heads up: this is more than 72 hours out. Someone could still permit this time, and permit holders would have priority. You can still post.</p>
+      <p class="time-label">Start Time</p>
+      <div class="time-grid" id="startGrid"></div>
+      <p class="time-label">Duration</p>
+      <div class="time-grid" id="durationGrid"></div>
+      <div class="slots" id="slotList" hidden></div>
       <form class="composer" id="composer" hidden>
         <label for="postName">Your name</label>
         <input id="postName" type="text" placeholder="First name is fine" maxlength="40" autocomplete="name">
@@ -432,13 +445,13 @@
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/25/1787259010724-482cf873.jpg"}
   ];
   var POSTS = [
-    {id:1, field:0, day:19, time:"10:00 AM to 12:00 PM", name:"Maya", going:14,
+    {id:1, field:0, day:19, time:"10:00 AM to 12:00 PM", name:"Maya", going:14, startHour:10,
      text:"Saturday pickup, 7v7 if numbers hold. All levels welcome. Bring a dark and a light shirt.",
      linkLabel:"Join the WhatsApp group", link:"#"},
-    {id:2, field:0, day:20, time:"9:00 to 11:00 AM", name:"Priya", going:6,
+    {id:2, field:0, day:20, time:"9:00 to 11:00 AM", name:"Priya", going:6, startHour:9,
      text:"Small group training, then a short game at the end. Balls and cones provided.",
      linkLabel:"", link:""},
-    {id:3, field:1, day:20, time:"4:00 to 6:00 PM", name:"Jordan", going:9,
+    {id:3, field:1, day:20, time:"4:00 to 6:00 PM", name:"Jordan", going:9, startHour:16,
      text:"Sunday small sided run. New players welcome, say hi when you arrive.",
      linkLabel:"Join the Facebook group", link:"#"}
   ];
@@ -529,7 +542,19 @@
     window.scrollTo(0,0);
   });
 
+
+  function publishPostsForApi(){
+    var data=POSTS.map(function(p){
+      return {field:FREE_FIELDS[p.field].name,address:FREE_FIELDS[p.field].address,
+        date:"2026-12-"+p.day,time:p.time,startHour:p.startHour,
+        postedBy:p.name,going:p.going,description:p.text,
+        groupLink:p.link&&p.link!=="#"?p.link:null,type:"open-play",isPermit:false};
+    });
+    var el=document.getElementById("fielder-open-play");
+    if(el) el.textContent=JSON.stringify(data,null,2);
+  }
   function renderFeed(){
+    publishPostsForApi();
     var posts=POSTS.filter(function(p){return p.field===currentField;});
     var box=document.getElementById("feedBox");
     if(!posts.length){
@@ -560,7 +585,7 @@
 
   /* Calendar sheet */
   var scrim=document.getElementById("scrim");
-  var selectedDay=19, selectedSlot=null;
+  var selectedDay=19, selectedSlot=null; selectedStart=null;
   var TODAY=18;
   function slotsFor(day){
     var base=[
@@ -584,28 +609,43 @@
     }
     document.getElementById("calGrid").innerHTML=html;
   }
+  var selectedStart=null, selectedDuration=2;
+  function fmtHour(h){
+    var hr=Math.floor(h), min=h%1?30:0, ap=hr>=12?"PM":"AM", d=hr%12||12;
+    return d+":"+(min?"30":"00")+" "+ap;
+  }
+  function permitRanges(day){return PERMITS[day]||[];}
+  function isBlocked(day,h){
+    return permitRanges(day).some(function(r){return h>=r[0]&&h<r[1];});
+  }
+  function postAt(day,h){
+    return POSTS.filter(function(p){return p.field===currentField&&p.day===day;})
+      .filter(function(p){return p.startHour===h;})[0];
+  }
   function renderSlots(){
-    var future=selectedDay>TODAY+2;
-    document.getElementById("slotList").innerHTML=slotsFor(selectedDay).map(function(slot,i){
-      var posts=POSTS.filter(function(p){return p.field===currentField&&p.day===selectedDay&&p.time===slot.time;});
-      var kind=slot.kind, label, note, tag;
-      if(posts.length){
-        kind="pickup";
-        label=posts.map(function(p){return p.name+"'s group";}).join(" + ");
-        note=posts.reduce(function(n,p){return n+p.going;},0)+" going. Others can still drop in.";
-        tag="Pickup";
-      } else if(kind==="permit"){
-        label="Permit in use"; note="Permit holders have priority."; tag="Permit";
-      } else if(future){
-        label="No permit entered yet"; note="Beyond 72 hours. Could change."; tag="Maybe open";
-      } else {
-        label="Open for drop-in"; note="No permit in the next 72 hours."; tag="Open";
-      }
-      var selected=selectedSlot&&selectedSlot.day===selectedDay&&selectedSlot.time===slot.time;
-      return '<button type="button" class="slot '+kind+(future?' future':'')+(selected?' selected':'')+'" data-slot="'+i+'"'
-        +(kind==="permit"?' disabled':'')+'><span><b>'+slot.time+'</b><span>'+esc(label)+'. '+esc(note)+'</span></span>'
-        +'<span class="tag">'+tag+'</span></button>';
+    document.getElementById("farWarn").hidden=selectedDay<=TODAY+2;
+    var html="";
+    for(var h=7;h<=21;h+=0.5){
+      var blocked=isBlocked(selectedDay,h);
+      var post=postAt(selectedDay,Math.floor(h));
+      var cls=blocked?"blocked":post?"has-post":"";
+      if(selectedStart===h) cls+=" selected";
+      html+='<button type="button" class="'+cls+'" data-start="'+h+'"'+(blocked?' disabled':'')+'>'+fmtHour(h)+'</button>';
+    }
+    document.getElementById("startGrid").innerHTML=html;
+    document.getElementById("durationGrid").innerHTML=[1,1.5,2,2.5,3].map(function(d){
+      return '<button type="button" data-duration="'+d+'" class="'+(selectedDuration===d?'selected':'')+'">'
+        +(d===1?"1 hour":d+" hours")+'</button>';
     }).join("");
+    updateSelectedSlot();
+  }
+  function updateSelectedSlot(){
+    if(selectedStart===null){selectedSlot=null; selectedStart=null;}
+    else{
+      selectedSlot={day:selectedDay,startHour:selectedStart,
+        time:fmtHour(selectedStart)+" to "+fmtHour(selectedStart+selectedDuration)};
+    }
+    validatePost();
   }
   function showStep(step){
     document.getElementById("dateStep").hidden=step!=="date";
@@ -648,7 +688,7 @@
     var b=e.target.closest("[data-mini-day]");
     if(!b) return;
     selectedDay=Math.max(18,Number(b.getAttribute("data-mini-day")));
-    selectedSlot=null;
+    selectedSlot=null; selectedStart=null;
     document.getElementById("composer").hidden=true;
     document.getElementById("postedNote").hidden=true;
     renderCal(); renderSlots();
@@ -657,7 +697,7 @@
     showStep("time");
   });
   document.getElementById("calendarBtn").addEventListener("click",function(){
-    selectedSlot=null;
+    selectedSlot=null; selectedStart=null;
     document.getElementById("composer").hidden=true;
     document.getElementById("postedNote").hidden=true;
     renderCal(); showStep("date");
@@ -672,22 +712,24 @@
     var b=e.target.closest("[data-day]");
     if(!b||b.disabled) return;
     selectedDay=Number(b.getAttribute("data-day"));
-    selectedSlot=null;
+    selectedSlot=null; selectedStart=null;
     document.getElementById("composer").hidden=true;
     renderCal(); renderSlots(); showStep("time");
   });
-  document.getElementById("slotList").addEventListener("click",function(e){
-    var b=e.target.closest("[data-slot]");
+  document.getElementById("startGrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-start]");
     if(!b||b.disabled) return;
-    var slot=slotsFor(selectedDay)[Number(b.getAttribute("data-slot"))];
-    selectedSlot={day:selectedDay,time:slot.time};
+    selectedStart=Number(b.getAttribute("data-start"));
     renderSlots();
     document.getElementById("composer").hidden=false;
     document.getElementById("postedNote").hidden=true;
-    validatePost();
-    document.getElementById("postText").focus();
   });
-
+  document.getElementById("durationGrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-duration]");
+    if(!b) return;
+    selectedDuration=Number(b.getAttribute("data-duration"));
+    renderSlots();
+  });
   var postText=document.getElementById("postText"), postUrl=document.getElementById("postUrl");
   function validUrl(v){
     if(!v) return true;
@@ -717,12 +759,13 @@
         :host.indexOf("facebook")!==-1?"Join the Facebook group":"Join the group";
     }
     POSTS.unshift({id:Date.now(),field:currentField,day:selectedSlot.day,time:selectedSlot.time,
-      name:document.getElementById("postName").value.trim()||"A player",going:1,
+      name:document.getElementById("postName").value.trim()||"A player",going:1,startHour:Math.floor(selectedSlot.startHour),
       text:postText.value.trim(),linkLabel:label,link:url});
     postText.value=""; postUrl.value="";
     renderSlots(); renderFeed(); validatePost();
     document.getElementById("postedNote").hidden=false;
   });
 </script>
+<script type="application/json" id="fielder-open-play">[]</script>
 </body>
 </html>
