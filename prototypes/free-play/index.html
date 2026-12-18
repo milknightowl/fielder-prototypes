@@ -138,6 +138,11 @@
   .mini-day.soon .day-bar{background:#c4ecd6;box-shadow:inset 0 0 0 1.5px #8fd3ae}
   .mini-day.future .day-bar{background:#f2f5f3}
   .zone-note{color:#0d5c3d;font-size:14px;font-weight:600;margin:14px 0 0}
+
+  .day-bar .community{background:#e8b93c}
+  .mini-legend .l-community{background:#e8b93c}
+  .time-grid button.community{border-color:#e8b93c;background:#fdf6e0;color:#6b5200}
+  .time-grid button.community.selected{background:#149a6b;border-color:#149a6b;color:#fff}
   .mini-legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:#667085;font-size:13px;margin-top:16px}
   .mini-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
   .mini-legend .l-open{background:#e6f5ee;border:1px solid #bfe3d2}
@@ -170,7 +175,8 @@
   }
   .sticky-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .sticky-bar .price{font-size:18px}
-  .sticky-bar .book{padding:14px 26px;border-radius:14px}
+  .sticky-bar .book{padding:14px 22px;border-radius:14px;white-space:nowrap}
+  .sticky-bar .price{white-space:nowrap;font-size:16px}
 
   /* Calendar sheet, like the booking sheet */
   .scrim{position:fixed;inset:0;z-index:50;background:rgba(6,46,34,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -262,7 +268,7 @@
   <main class="page">
     <div class="segmented" role="tablist" aria-label="Field type">
       <button type="button" role="tab" id="tabBookable" aria-selected="false">Bookable</button>
-      <button type="button" role="tab" id="tabFree" aria-selected="true">Free drop-in</button>
+      <button type="button" role="tab" id="tabFree" aria-selected="true">Free community hours</button>
     </div>
     <div class="filter-row">
       <button class="filters-btn" type="button">More filters</button>
@@ -302,7 +308,7 @@
     </div>
     <div class="loc-row">
       <span id="listingWhere"></span>
-      <span class="today">Today: Open for drop-in</span>
+      <span class="today">Today: Community hours</span>
     </div>
     <hr>
     <div class="specs">
@@ -316,6 +322,7 @@
       <li>Anything open in the next few days with no permit is <b>free for drop-in play</b>, per <a href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">county rules</a>.</li>
       <li>Small casual groups only, 10 people or less. School fields are open after school hours.</li>
       <li>Structured games, practices, and events need a county permit.</li>
+      <li>Gold times are <b>county community hours</b>. The county reserved them for free drop-in play.</li>
       <li>Permit in use? Permit holders have priority.</li>
       <li>Posting here is not a permit. It just tells other players you are coming.</li>
     </ul>
@@ -328,6 +335,7 @@
       <div class="mini-legend">
         <span><i class="l-open"></i>Open</span>
         <span><i class="l-permit"></i>Permit in use</span>
+        <span><i class="l-community"></i>County community hours</span>
         <span><i class="l-pickup"></i>Open play on Fielder</span>
       </div>
     </div>
@@ -369,7 +377,7 @@
 
   <div class="sticky-bar">
     <div class="sticky-in">
-      <p class="price"><b class="free">Free drop-in</b></p>
+      <p class="price"><b class="free">Free community hours</b></p>
       <button class="book" id="calendarBtn" type="button">View Calendar</button>
     </div>
   </div>
@@ -477,11 +485,11 @@
       document.getElementById("countLabel").textContent=FREE_FIELDS.length+" fields";
       grid.innerHTML=FREE_FIELDS.map(function(f,i){
         return '<button class="card" type="button" data-free="'+i+'">'
-          +'<span class="photo" style="display:block"><span class="badge">Free drop-in</span><span class="heart">&#9825;</span>'
+          +'<span class="photo" style="display:block"><span class="badge">Free community hours</span><span class="heart">&#9825;</span>'
           +fieldArt(f.tone)+'<span class="dots"><i></i><i></i><i></i></span></span>'
           +'<h2>'+esc(f.name)+'</h2><p class="where">'+esc(f.where)+'</p>'
           +tags("Turf","11v11")+'<hr class="rule">'
-          +'<span class="price-row"><span class="price"><b class="free">Free drop-in</b></span>'
+          +'<span class="price-row"><span class="price"><b class="free">Free community hours</b></span>'
           +'<span class="book outline">View Calendar</span></span></button>';
       }).join("");
     } else {
@@ -524,7 +532,7 @@
     currentField=i;
     var f=FREE_FIELDS[i];
     document.getElementById("listingPhoto").innerHTML=
-      '<span class="badge">Free drop-in</span>'+fieldArt(f.tone)
+      '<span class="badge">Free community hours</span>'+fieldArt(f.tone)
       +'<button class="view-photos" type="button">View photos</button>';
     document.getElementById("listingTitle").textContent=f.name;
     document.getElementById("listingWhere").textContent=f.where;
@@ -628,7 +636,8 @@
     for(var h=7;h<=21;h+=0.5){
       var blocked=isBlocked(selectedDay,h);
       var post=postAt(selectedDay,Math.floor(h));
-      var cls=blocked?"blocked":post?"has-post":"";
+      var community=(COMMUNITY[selectedDay]||[]).some(function(r){return h>=r[0]&&h<r[1];});
+      var cls=blocked?"blocked":community?"community":post?"has-post":"";
       if(selectedStart===h) cls+=" selected";
       html+='<button type="button" class="'+cls+'" data-start="'+h+'"'+(blocked?' disabled':'')+'>'+fmtHour(h)+'</button>';
     }
@@ -660,6 +669,7 @@
 
   /* Mini calendar: yesterday, today, next six days. 7 AM to 10 PM. */
   var PERMITS={17:[[16,20]],18:[[14,16],[18,20]],19:[[12,14]],20:[[15,18]],21:[[17,20]],22:[[16,19]],23:[[14,17]],24:[[10,12]]};
+  var COMMUNITY={18:[[7,9]],19:[[8,10]],20:[[12,14]],21:[[14,16]],23:[[10,12]]};
   function hourTop(h){return ((h-7)/15*100)+"%";}
   function hourHeight(a,b){return ((b-a)/15*100)+"%";}
   function renderMiniCal(){
@@ -672,7 +682,10 @@
       +'<div class="times" aria-hidden="true">'+times+'</div>';
     for(var d=17;d<=24;d++){
       var cls=d<18?"past":d<=20?"soon"+(d===18?" today":""):"future";
-      var blocks=(PERMITS[d]||[]).map(function(r){
+      var blocks=(COMMUNITY[d]||[]).map(function(r){
+        return '<i class="community" style="top:'+hourTop(r[0])+';height:'+hourHeight(r[0],r[1])+'"></i>';
+      }).join("");
+      blocks+=(PERMITS[d]||[]).map(function(r){
         return '<i class="permit" style="top:'+hourTop(r[0])+';height:'+hourHeight(r[0],r[1])+'"></i>';
       }).join("");
       POSTS.filter(function(p){return p.field===currentField&&p.day===d;}).forEach(function(){
