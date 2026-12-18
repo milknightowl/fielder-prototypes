@@ -278,6 +278,26 @@
   .chip.link{border-color:#0a7a42;color:#0a7a42}
   .chip[aria-pressed="true"]{background:#111;color:#fff}
 
+  .confidence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}
+  @media(max-width:600px){.confidence{grid-template-columns:1fr}}
+  .confidence div{border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.55}
+  .confidence .solid-zone{background:#0a7a42;color:#fff}
+  .confidence .future-zone{background:#f4f4f4;color:#555;border:1.5px dashed #cfcfcf}
+  .confidence b{display:block;font-size:16px;margin-bottom:4px}
+  .confidence .future-zone b{color:#111}
+  .day.future-day{opacity:.55;border-style:dashed}
+  .day.future-day[aria-selected="true"]{opacity:1}
+  .slot.future-slot{opacity:.62}
+  .slot.future-slot .tag{background:#eee;color:#666}
+  .rules{margin:0 0 22px;padding-left:20px;color:#333;font-size:16px;line-height:1.65}
+  .rules li{margin-bottom:9px}
+  .config{
+    border:1.5px solid #e7e7e7;border-radius:18px;padding:18px 20px;margin:14px 0 0;
+    font-size:15px;line-height:1.7;color:#444;
+  }
+  .config b{color:#111}
+  .config code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:#f4f4f4;border-radius:6px;padding:2px 7px;color:#111}
+
   /* notes under the mock */
   .notes{max-width:680px;margin:88px auto 0}
   .notes h2{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
@@ -379,7 +399,11 @@
         <p class="not-permit"><b>This calendar is not a permit.</b> It is the community sharing who is going and when. Arlington County does not honor these blocks. Permit holders have priority, and organized games, practices, and special events still need a county permit.</p>
 
         <h3 class="sec">Community calendar</h3>
-        <p class="sec-sub">Open times and pickup runs are reported by players, not the county. Tap an open slot to mark it and tell people what you are doing.</p>
+        <p class="sec-sub">The calendar runs into the future, but color tells you how much to trust it. Tap an open slot to mark it and tell people what you are doing.</p>
+        <div class="confidence">
+          <div class="solid-zone"><b>Next 72 hours: likely open</b>Solid green. About 90% locked in, because Arlington permits have to be in more than 72 hours ahead.</div>
+          <div class="future-zone"><b>Beyond 72 hours: could change</b>Faded. Empty only means no permit has been entered yet. Check back inside 72 hours.</div>
+        </div>
         <div class="days" id="dayRow" role="tablist" aria-label="Day"></div>
         <div class="slots" id="slotList"></div>
 
@@ -400,10 +424,19 @@
         <p class="sec-sub">Public posts from players at this field. Anyone can read them and say they are going.</p>
         <div class="feed" id="feedList"></div>
 
-        <h3 class="sec">Field rules</h3>
+        <h3 class="sec">How Arlington County fields work</h3>
+        <ul class="rules">
+          <li><b>Permits go in more than 72 hours ahead.</b> So if a time in the next 72 hours shows no permit, it is likely open for drop-in play where drop-in rules allow it.</li>
+          <li><b>Beyond 72 hours, empty can change.</b> It only means no permit has been entered yet. That is why those days are faded.</li>
+          <li><b>Permit holders have priority.</b> If a permitted group shows up, they get the field.</li>
+          <li><b>Organized games, practices, and events need a county permit.</b> Drop-in is casual play.</li>
+          <li><b>Community blocks are not permits.</b> Marking a slot here tells other players your plan. The county does not honor it.</li>
+          <li>School use, weather closures, and maintenance can still affect a field, even inside 72 hours.</li>
+        </ul>
         <p class="sec-sub" id="listingFine"></p>
         <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn" href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">Check county field rules</a>
+          <a class="btn green" href="https://field-reservations.arlingtonva.us/">County field schedule</a>
+          <a class="btn" href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">County rules for athletic fields</a>
           <a class="btn solid" href="https://fielderusa.com">Need a guaranteed time? Book on Fielder</a>
         </div>
       </div>
@@ -461,6 +494,28 @@
       <div>
         <h3>Crowdsourced, and clear about it</h3>
         <p>Availability comes from players reporting what they see. Every listing says it plainly: <b>this is not a permit</b>, and the county does not honor these blocks. The community coordinates. The county still runs the field.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>Color shows confidence</h3>
+        <p>Arlington permits have to be in more than 72 hours ahead. So the next 72 hours render <b>solid green, about 90% locked in</b>. Further out renders faded, because a permit can still land there. The calendar can show the future without overselling it.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>One public template, configured per place</h3>
+        <p>Marking a field public swaps the regular listing page for this one. No description block, no price, no checkout. Each county or operator fills in the same few settings, so the page repeats without new design work.</p>
+        <div class="config">
+          <b>Public field config, Arlington example</b><br>
+          Operator: <code>Arlington County DPR</code><br>
+          Permit lead time: <code>72 hours</code> · Confidence window: <code>next 72 hours</code><br>
+          Drop-in allowed: <code>where rules allow</code> · Permit holders: <code>priority</code><br>
+          Rules link: <code>county athletic fields page</code><br>
+          Schedule link: <code>field-reservations.arlingtonva.us</code>
+        </div>
       </div>
     </div>
     <div class="point">
@@ -627,8 +682,12 @@
   var DAYS = [
     {label:"Fri", date:"Dec 18"}, {label:"Sat", date:"Dec 19"}, {label:"Sun", date:"Dec 20"},
     {label:"Mon", date:"Dec 21"}, {label:"Tue", date:"Dec 22"}, {label:"Wed", date:"Dec 23"},
-    {label:"Thu", date:"Dec 24"}
+    {label:"Thu", date:"Dec 24"}, {label:"Fri", date:"Dec 25"}, {label:"Sat", date:"Dec 26"},
+    {label:"Sun", date:"Dec 27"}, {label:"Mon", date:"Dec 28"}, {label:"Tue", date:"Dec 29"},
+    {label:"Wed", date:"Dec 30"}, {label:"Thu", date:"Dec 31"}
   ];
+  /* Next 72 hours render solid. Beyond that, faded: permits can still be entered. */
+  var CONFIDENCE_DAYS = 3;
   var SLOT_TEMPLATES = [
     [{time:"3:00 to 5:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported. No permit seen."},
      {time:"5:00 to 7:00 PM", kind:"open", what:"Open for drop-in", note:"Lights on. Community reported."},
@@ -686,7 +745,7 @@
 
   function renderDays(){
     document.getElementById("dayRow").innerHTML = DAYS.map(function(d, i){
-      return '<button class="day" type="button" role="tab" data-day="' + i + '" aria-selected="'
+      return '<button class="day' + (i >= CONFIDENCE_DAYS ? " future-day" : "") + '" type="button" role="tab" data-day="' + i + '" aria-selected="'
         + (i === currentDay ? "true" : "false") + '"><small>' + d.label + '</small><b>'
         + d.date.replace("Dec ", "") + '</b></button>';
     }).join("");
@@ -706,14 +765,18 @@
           + (posts.length === 1 ? " group has" : " groups have")
           + " marked this time. Others can still drop in.";
         tag = "Pickup";
+      } else if (kind === "open" && currentDay >= CONFIDENCE_DAYS) {
+        tag = "Maybe open";
+        what = "No permit entered yet";
+        note = "Beyond 72 hours. This could change when permits go in.";
       } else if (kind === "open") {
-        tag = "Open";
+        tag = "Likely open";
       } else {
         tag = "Permit";
       }
       var selected = selectedSlot && selectedSlot.day === currentDay && selectedSlot.time === slot.time;
       var disabled = kind === "permit" ? " disabled" : "";
-      return '<button class="slot ' + kind + (selected ? " selected" : "") + '" type="button" data-slot="' + i + '"' + disabled + '>'
+      return '<button class="slot ' + kind + (currentDay >= CONFIDENCE_DAYS ? " future-slot" : "") + (selected ? " selected" : "") + '" type="button" data-slot="' + i + '"' + disabled + '>'
         + '<span class="time">' + slot.time.replace(" to ", "<small>to ") + '</small></span>'
         + '<span class="what"><b>' + esc(what) + '</b><span>' + esc(note) + '</span></span>'
         + '<span class="tag">' + tag + '</span></button>';
