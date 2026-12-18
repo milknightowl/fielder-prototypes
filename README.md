@@ -7,6 +7,7 @@ Each prototype lives in its own folder under `prototypes/`, with an `index.html`
 ## Prototypes
 
 - [Connect an agent](prototypes/connect-agent/) - Fielder MCP connect page, with in-app pop-up examples
+- [Free play on Explore](prototypes/free-play/) - a Free play tab on Explore for open public fields near you, marked Free instead of $0
 
 ## Structure
 

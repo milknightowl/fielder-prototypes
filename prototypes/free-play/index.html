@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Free play on Explore · Fielder concept</title>
+<meta name="description" content="A Fielder Explore concept with a Free play tab for open public fields near you. Free means free. No $0 listings.">
+<meta property="og:title" content="Free play on Explore · Fielder concept">
+<meta property="og:description" content="Public fields near you, in their own tab on Fielder Explore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://milknightowl.github.io/fielder-prototypes/prototypes/free-play/">
+<meta property="og:image" content="https://milknightowl.github.io/fielder-prototypes/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free play on Explore · Fielder concept">
+<meta name="twitter:image" content="https://milknightowl.github.io/fielder-prototypes/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#fff;color:#111;
+    font-family:Poppins,system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid #0a7a42;outline-offset:2px;border-radius:8px}
+  [hidden]{display:none!important}
+
+  /* concept bar */
+  .conceptbar{
+    position:sticky;top:12px;z-index:40;width:fit-content;max-width:calc(100vw - 24px);
+    margin:12px auto 0;background:rgba(255,255,255,.95);border:1px solid #ececec;
+    border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.07);backdrop-filter:blur(10px);
+    padding:6px 8px 6px 16px;display:flex;align-items:center;gap:14px;
+    font-size:13px;font-weight:500;color:#666;white-space:nowrap;
+  }
+  .conceptbar b{color:#111;font-weight:600}
+  .conceptbar a{text-decoration:none;color:#111;font-weight:600;padding:8px 12px;border-radius:999px}
+  .conceptbar a:hover{background:#f2f2f2}
+  .conceptbar a.live{background:#111;color:#fff}
+  @media(max-width:560px){.conceptbar{gap:4px;padding-left:12px;font-size:12px}.conceptbar .hide-s{display:none}}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+  .hero{max-width:680px;margin:64px auto 40px;text-align:center}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0a7a42;margin:0 0 14px}
+  h1{font-size:clamp(36px,6vw,54px);line-height:1.12;font-weight:600;letter-spacing:-.03em;margin:0 0 18px}
+  h1 .free{color:#0a7a42}
+  .hero p{font-size:18px;line-height:1.6;color:#444;margin:0}
+  .hero p b{color:#111}
+
+  /* Explore mock */
+  .app{
+    border:1px solid #e9e9e9;border-radius:28px;background:#fff;
+    box-shadow:0 24px 70px rgba(0,0,0,.08);overflow:hidden;
+  }
+  .app-head{padding:22px 28px 0}
+  .app-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{display:inline-flex;align-items:center;gap:8px;color:#28a471;font-size:24px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+  .logo svg{width:22px;height:auto}
+  .app-nav{display:flex;gap:22px;font-size:15px;font-weight:500;color:#555}
+  .app-nav .on{color:#111;font-weight:600}
+  @media(max-width:640px){.app-nav{display:none}}
+  .app-title{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:26px 0 4px}
+  .app-sub{color:#666;font-size:15px;margin:0 0 20px}
+
+  .search{
+    display:flex;align-items:center;gap:12px;border:1.5px solid #e3e3e3;border-radius:999px;
+    padding:6px 6px 6px 20px;max-width:640px;
+  }
+  .search svg{flex:none;color:#888}
+  .search input{
+    border:0;outline:0;font:inherit;font-size:16px;width:100%;min-width:0;color:#111;background:transparent;
+  }
+  .search button{
+    flex:none;border:0;background:#111;color:#fff;border-radius:999px;
+    min-height:44px;padding:10px 20px;font-weight:600;font-size:15px;
+  }
+
+  /* the tabs: this is the concept */
+  .tabs{
+    display:flex;gap:6px;background:#f2f2f2;border-radius:999px;padding:5px;
+    width:fit-content;max-width:100%;margin:24px 0 0;
+  }
+  .tab{
+    border:0;background:transparent;border-radius:999px;min-height:48px;
+    padding:11px 22px;font-size:16px;font-weight:500;color:#666;
+    display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  }
+  .tab[aria-selected="true"]{background:#111;color:#fff;font-weight:600}
+  .tab .pill{
+    background:#0a7a42;color:#fff;border-radius:999px;
+    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 9px;line-height:1.4;
+  }
+  .tab[aria-selected="true"] .pill{background:#28a471}
+  @media(max-width:560px){
+    .tabs{width:100%}
+    .tab{flex:1;justify-content:center;padding:11px 8px;font-size:15px}
+  }
+
+  .tab-note{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;
+    padding:20px 28px 0;font-size:15px;color:#555;line-height:1.55;
+  }
+  .tab-note b{color:#111}
+  .tab-note .count{color:#0a7a42;font-weight:700}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;
+    padding:22px 28px 34px;
+  }
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr;padding:20px 20px 28px}.app-head{padding:20px 20px 0}.tab-note{padding:18px 20px 0}}
+
+  .card{text-align:left;border:0;background:none;padding:0;width:100%}
+  .thumb{
+    position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;
+    background:#dff0e4;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb svg.field{width:100%;height:100%;display:block}
+  .badge{
+    position:absolute;top:14px;left:14px;z-index:2;
+    background:#0a7a42;color:#fff;border-radius:999px;
+    font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  .badge.quiet{background:rgba(255,255,255,.94);color:#111;letter-spacing:0;text-transform:none;font-size:13px;font-weight:600}
+  .card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:16px 0 3px}
+  .card .where{color:#666;font-size:15px;margin:0 0 3px}
+  .card .meta{color:#888;font-size:14px;margin:0 0 10px}
+  .price{font-size:16px;margin:0;color:#333}
+  .price b{color:#111;font-weight:700}
+  .price .free-word{color:#0a7a42;font-size:18px}
+  .price span{color:#777}
+  .card .status{font-size:14px;color:#0a7a42;font-weight:500;margin:5px 0 0}
+  .card:hover h3{text-decoration:underline;text-underline-offset:3px}
+
+  .empty{padding:10px 28px 40px;color:#666;font-size:16px}
+
+  /* detail sheet */
+  .scrim{
+    position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:60;
+    display:flex;align-items:flex-end;justify-content:center;padding:0;
+  }
+  @media(min-width:700px){.scrim{align-items:center;padding:24px}}
+  .sheet{
+    background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;
+    border-radius:28px 28px 0 0;padding:14px 28px 34px;
+  }
+  @media(min-width:700px){.sheet{border-radius:28px}}
+  .sheet .grab{width:44px;height:5px;border-radius:999px;background:#ddd;margin:4px auto 20px}
+  .sheet .thumb{margin-bottom:22px}
+  .sheet h2{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
+  .sheet .where{color:#666;margin:0 0 18px;font-size:16px}
+  .sheet .free-line{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    background:#eef7f1;border-radius:16px;padding:16px 18px;margin:0 0 20px;
+  }
+  .sheet .free-line b{color:#0a7a42;font-size:22px}
+  .sheet .free-line span{color:#33523f;font-size:15px}
+  .sheet p.body{font-size:16px;line-height:1.65;color:#333;margin:0 0 16px}
+  .sheet .fine{font-size:14px;line-height:1.6;color:#777;margin:0 0 24px}
+  .sheet .actions{display:grid;gap:10px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;min-height:54px;
+    border-radius:999px;border:1.5px solid #111;background:#fff;color:#111;
+    font-size:16px;font-weight:600;text-decoration:none;padding:13px 22px;text-align:center;
+  }
+  .btn.solid{background:#111;color:#fff}
+  .btn.green{background:#0a7a42;border-color:#0a7a42;color:#fff}
+  .sheet .close{
+    display:block;margin:14px auto 0;border:0;background:none;color:#666;
+    font-size:15px;font-weight:500;padding:10px 18px;min-height:44px;
+  }
+
+  /* notes under the mock */
+  .notes{max-width:680px;margin:88px auto 0}
+  .notes h2{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
+  .notes .lede{font-size:17px;line-height:1.65;color:#444;margin:0 0 36px}
+  .point{display:grid;grid-template-columns:34px 1fr;gap:8px;margin-bottom:30px}
+  .point .spark{font-size:20px;line-height:1.5}
+  .point h3{font-size:18px;font-weight:600;margin:0 0 5px}
+  .point p{font-size:16px;line-height:1.65;color:#333;margin:0}
+  .point p b{color:#0a7a42}
+
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 36px;
+  }
+  @media(max-width:560px){.compare{grid-template-columns:1fr}}
+  .compare div{border:1.5px solid #e7e7e7;border-radius:18px;padding:18px 20px}
+  .compare .no{color:#999}
+  .compare .yes{border-color:#0a7a42;background:#eef7f1}
+  .compare small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .compare .no small{color:#aaa}
+  .compare .yes small{color:#0a7a42}
+  .compare .line{font-size:19px;font-weight:600}
+  .compare .no .line{text-decoration:line-through;text-decoration-thickness:2px}
+  .compare p{margin:6px 0 0;font-size:14px;line-height:1.55;color:#666}
+
+  .footer{max-width:680px;margin:88px auto 0;border-top:1px solid #ececec;padding-top:36px;text-align:center}
+  .footer .logo{justify-content:center}
+  .footer p{color:#666;font-size:15px;line-height:1.65;margin:16px 0 24px}
+  .footer .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .footer .btn{min-height:50px;font-size:15px;padding:12px 22px}
+</style>
+</head>
+<body>
+
+<div class="conceptbar">
+  <span><b>Concept</b><span class="hide-s"> · Fielder prototypes</span></span>
+  <a href="../../">All prototypes</a>
+  <a class="live" href="https://fielderusa.com">Open fielderusa.com</a>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="kicker">Explore, with a free play tab</p>
+    <h1>Public fields near you. <span class="free">Free.</span></h1>
+    <p>Bookable fields stay where they are. Open public fields get their own tab on Explore, clearly marked free. Tap the tab and you see every public field in your area. <b>No $0 listings. Just Free.</b></p>
+  </header>
+
+  <!-- Explore mock -->
+  <section class="app" aria-label="Fielder Explore concept">
+    <div class="app-head">
+      <div class="app-top">
+        <a class="logo" href="https://fielderusa.com" aria-label="Fielder">
+          <svg viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="26" height="35" rx="3"/><path d="M10 2.5v7h12v-7"/><path d="M10 37.5v-7h12v7"/><path d="M3 20h26"/><circle cx="16" cy="20" r="4.8" fill="#fff"/></svg>
+          <span>fielder</span>
+        </a>
+        <nav class="app-nav" aria-label="Fielder">
+          <span class="on">Explore</span><span>Bookings</span><span>Saved</span><span>Profile</span>
+        </nav>
+      </div>
+
+      <h2 class="app-title">Explore</h2>
+      <p class="app-sub">Fields near Arlington, VA</p>
+
+      <form class="search" id="searchForm">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" value="Arlington, VA" aria-label="Search by place or field name" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="tabs" role="tablist" aria-label="Field type">
+        <button class="tab" role="tab" id="tab-bookable" aria-selected="false" aria-controls="panel-bookable">Bookable fields</button>
+        <button class="tab" role="tab" id="tab-free" aria-selected="true" aria-controls="panel-free">Free play <span class="pill">Free</span></button>
+      </div>
+    </div>
+
+    <!-- Free play panel -->
+    <div id="panel-free" role="tabpanel" aria-labelledby="tab-free">
+      <p class="tab-note"><span class="count" id="freeCount">6 public fields near Arlington, VA</span><span>Open to the public for casual play when no permit is in use. No booking. No charge.</span></p>
+      <div class="grid" id="freeGrid"></div>
+      <p class="empty" id="freeEmpty" hidden>No public fields match that search yet. Try Arlington.</p>
+    </div>
+
+    <!-- Bookable panel -->
+    <div id="panel-bookable" role="tabpanel" aria-labelledby="tab-bookable" hidden>
+      <p class="tab-note"><span class="count">Bookable on Fielder</span><span>Reserve a time, get approved, and the field is yours. Prices are per hour.</span></p>
+      <div class="grid" id="bookableGrid"></div>
+    </div>
+  </section>
+
+  <!-- Concept notes -->
+  <section class="notes">
+    <h2>How it reads</h2>
+    <p class="lede">One tab does the work. People who want a guaranteed time book a field. People who just want to play see what is open and free near them.</p>
+
+    <div class="compare" aria-label="Price label comparison">
+      <div class="no">
+        <small>Not this</small>
+        <span class="line">$0.00 / hour</span>
+        <p>Reads like a pricing bug. It also implies you can book the field for free.</p>
+      </div>
+      <div class="yes">
+        <small>This</small>
+        <span class="line">Free · No booking</span>
+        <p>Plain words. It says what it costs and how it works, in the spot where a price would go.</p>
+      </div>
+    </div>
+
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>Free is the label, everywhere</h3>
+        <p>The tab carries a <b>Free</b> pill. Every card carries a <b>Free play</b> badge. The price line says <b>Free · No booking</b>. Nobody has to guess.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>Separate tab, separate promise</h3>
+        <p>Public fields never mix into bookable results. A free field is not a rental, and a rental is not free play. Keeping them apart protects both.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>Honest about the rules</h3>
+        <p>Every public listing says permit holders have priority, and organized games and practices need a county permit. Fielder shows the field. The county runs the field.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>Why it helps Fielder</h3>
+        <p>Free play brings players to Explore every week, not just when they need to rent. When they do need a guaranteed time, the bookable tab is one tap away.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a class="logo" href="https://fielderusa.com" aria-label="Fielder">
+      <svg viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="26" height="35" rx="3"/><path d="M10 2.5v7h12v-7"/><path d="M10 37.5v-7h12v7"/><path d="M3 20h26"/><circle cx="16" cy="20" r="4.8" fill="#fff"/></svg>
+      <span>fielder</span>
+    </a>
+    <p>This is a concept page. The bookable fields above are live on Fielder today. The Arlington public fields are shown from public county information, as an example of the free play tab.</p>
+    <div class="row">
+      <a class="btn solid" href="https://fielderusa.com">See the real product</a>
+      <a class="btn" href="../../">Back to all prototypes</a>
+    </div>
+  </footer>
+</main>
+
+<!-- Listing detail -->
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="thumb" id="sheetThumb"></div>
+    <h2 id="sheetTitle"></h2>
+    <p class="where" id="sheetWhere"></p>
+    <div class="free-line" id="sheetFreeLine"><b>Free</b><span>Casual play. No booking, no charge.</span></div>
+    <p class="body" id="sheetBody"></p>
+    <p class="fine" id="sheetFine"></p>
+    <div class="actions" id="sheetActions"></div>
+    <button class="close" id="sheetClose" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+  var FREE_FIELDS = [
+    {name:"Thomas Jefferson Park, Lower Field", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
+     address:"3501 South 2nd Street, Arlington, VA 22204", tone:0},
+    {name:"Barcroft Park, Field #5", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
+     address:"4200 South Four Mile Run Drive, Arlington, VA 22206", tone:1},
+    {name:"Gunston Park Field", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
+     address:"1401 28th Street South, Arlington, VA 22206", tone:2},
+    {name:"Wakefield High School Stadium", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
+     address:"1325 S. Dinwiddie Street, Arlington, VA", tone:3},
+    {name:"Washington-Liberty, War Memorial Stadium", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
+     address:"1301 N. Stafford Street, Arlington, VA 22201", tone:4},
+    {name:"Greenbrier Park Stadium", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
+     address:"2700 N. Greenbrier Street, Arlington, VA 22207", tone:5}
+  ];
+
+  var BOOKABLE = [
+    {name:"11v11 · Toca Juniors Soccer Complex · Natural Grass", where:"Ijamsville, MD",
+     meta:"Soccer · Natural Grass · 11v11", price:"$110",
+     img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/11/1773875996373-01d476e8.JPG"},
+    {name:"9v9 · Toca Juniors Soccer Complex · Natural Grass", where:"Ijamsville, MD",
+     meta:"Soccer · Natural Grass · 9v9", price:"$90",
+     img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/17/1779290866690-cdb87a3a.JPG"},
+    {name:"7v7a · Toca Juniors Soccer Complex · Natural Grass", where:"Ijamsville, MD",
+     meta:"Soccer · Natural Grass · 7v7", price:"$90",
+     img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/18/1781470872581-350adafa.jpg"},
+    {name:"5v5 · Soccer Plant · Indoor", where:"Columbia, MD",
+     meta:"Soccer · Artificial Turf · 5v5", price:"$150", badge:"Contact Only",
+     img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/23/1781652983279-2752d514.webp"},
+    {name:"5v5a · Airpark Soccerplex", where:"Gaithersburg, MD",
+     meta:"Soccer · Artificial Turf · 5v5", price:"$160",
+     img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/24/1787258625761-42f9f50c.jpg"},
+    {name:"5v5b · Airpark Soccerplex", where:"Gaithersburg, MD",
+     meta:"Soccer · Artificial Turf · 5v5", price:"$160",
+     img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/25/1787259010724-482cf873.jpg"}
+  ];
+
+  function fieldArt(tone){
+    var greens = [["#2e9e5b","#278a4e"],["#35a866","#2b9457"],["#2a9455","#23804a"],
+                  ["#31a05e","#298c52"],["#2e9e5b","#257f47"],["#36ab6a","#2d9960"]][tone % 6];
+    var stripes = "";
+    for (var i = 0; i < 8; i++) {
+      stripes += '<rect x="' + (i * 50) + '" y="0" width="50" height="300" fill="' + greens[i % 2] + '"/>';
+    }
+    return '<svg class="field" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+      + stripes
+      + '<g fill="none" stroke="rgba(255,255,255,.9)" stroke-width="4">'
+      + '<rect x="26" y="24" width="348" height="252" rx="4"/>'
+      + '<path d="M200 24v252"/><circle cx="200" cy="150" r="42"/>'
+      + '<path d="M26 96h58v108H26"/><path d="M374 96h-58v108h58"/>'
+      + '</g><circle cx="200" cy="150" r="5" fill="#fff"/></svg>';
+  }
+
+  var freeGrid = document.getElementById("freeGrid");
+  var bookableGrid = document.getElementById("bookableGrid");
+
+  function renderFree(list){
+    freeGrid.innerHTML = list.map(function(f, i){
+      return '<button class="card" type="button" data-free="' + FREE_FIELDS.indexOf(f) + '">'
+        + '<span class="thumb" style="display:block"><span class="badge">Free play</span>' + fieldArt(f.tone) + '</span>'
+        + '<h3>' + f.name + '</h3>'
+        + '<p class="where">' + f.where + '</p>'
+        + '<p class="meta">' + f.meta + '</p>'
+        + '<p class="price"><b class="free-word">Free</b> <span>· No booking</span></p>'
+        + '<p class="status">Open to the public when no permit is in use</p>'
+        + '</button>';
+    }).join("");
+    document.getElementById("freeEmpty").hidden = list.length > 0;
+    document.getElementById("freeCount").textContent =
+      list.length + (list.length === 1 ? " public field" : " public fields") + " near Arlington, VA";
+  }
+
+  function renderBookable(){
+    bookableGrid.innerHTML = BOOKABLE.map(function(f){
+      return '<button class="card" type="button" data-bookable="' + f.name + '">'
+        + '<span class="thumb" style="display:block">'
+        + (f.badge ? '<span class="badge quiet">' + f.badge + '</span>' : '')
+        + '<img src="' + f.img + '" alt="" loading="lazy"></span>'
+        + '<h3>' + f.name + '</h3>'
+        + '<p class="where">' + f.where + '</p>'
+        + '<p class="meta">' + f.meta + '</p>'
+        + '<p class="price"><b>' + f.price + '</b> <span>/ hr</span></p>'
+        + '</button>';
+    }).join("");
+  }
+
+  renderFree(FREE_FIELDS);
+  renderBookable();
+
+  /* tabs */
+  var tabFree = document.getElementById("tab-free");
+  var tabBookable = document.getElementById("tab-bookable");
+  var panelFree = document.getElementById("panel-free");
+  var panelBookable = document.getElementById("panel-bookable");
+
+  function selectTab(which){
+    var free = which === "free";
+    tabFree.setAttribute("aria-selected", free ? "true" : "false");
+    tabBookable.setAttribute("aria-selected", free ? "false" : "true");
+    panelFree.hidden = !free;
+    panelBookable.hidden = free;
+  }
+  tabFree.addEventListener("click", function(){ selectTab("free"); });
+  tabBookable.addEventListener("click", function(){ selectTab("bookable"); });
+
+  /* search filters the free list by name or place */
+  document.getElementById("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = document.getElementById("searchInput").value.trim().toLowerCase();
+    if (!q || q.indexOf("arlington") !== -1) { renderFree(FREE_FIELDS); return; }
+    renderFree(FREE_FIELDS.filter(function(f){
+      return (f.name + " " + f.where).toLowerCase().indexOf(q) !== -1;
+    }));
+  });
+
+  /* detail sheet */
+  var scrim = document.getElementById("scrim");
+  var lastFocus = null;
+
+  function openSheet(html){
+    lastFocus = document.activeElement;
+    document.getElementById("sheetThumb").innerHTML = html.thumb;
+    document.getElementById("sheetTitle").textContent = html.title;
+    document.getElementById("sheetWhere").textContent = html.where;
+    document.getElementById("sheetFreeLine").hidden = !html.free;
+    document.getElementById("sheetBody").textContent = html.body;
+    document.getElementById("sheetFine").textContent = html.fine;
+    document.getElementById("sheetActions").innerHTML = html.actions;
+    scrim.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("sheetClose").focus();
+  }
+  function closeSheet(){
+    scrim.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  scrim.addEventListener("click", function(e){ if (e.target === scrim) closeSheet(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !scrim.hidden) closeSheet();
+  });
+
+  freeGrid.addEventListener("click", function(e){
+    var card = e.target.closest("[data-free]");
+    if (!card) return;
+    var f = FREE_FIELDS[Number(card.getAttribute("data-free"))];
+    openSheet({
+      thumb: '<span class="badge">Free play</span>' + fieldArt(f.tone),
+      title: f.name,
+      where: f.address,
+      free: true,
+      body: "This is a public field. For casual play, just show up when no permit is in use. There is nothing to book and nothing to pay.",
+      fine: "Public information listing only. This field is not bookable on Fielder, and this listing does not imply a partnership with Arlington County or Arlington Public Schools. Organized games, practices, and special events require an Arlington County permit. Permit holders have priority.",
+      actions:
+        '<a class="btn green" href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">Check county field rules</a>'
+        + '<a class="btn" href="https://fielderusa.com">Need a guaranteed time? Book on Fielder</a>'
+    });
+  });
+
+  bookableGrid.addEventListener("click", function(e){
+    var card = e.target.closest("[data-bookable]");
+    if (!card) return;
+    var name = card.getAttribute("data-bookable");
+    var f = BOOKABLE.filter(function(b){ return b.name === name; })[0];
+    openSheet({
+      thumb: '<img src="' + f.img + '" alt="">',
+      title: f.name,
+      where: f.where + " · " + f.meta,
+      free: false,
+      body: f.price + " per hour. Pick a time on Fielder, send a request, and the facility approves before your card is charged.",
+      fine: "Live listing. Booking finishes on the real Fielder site.",
+      actions: '<a class="btn solid" href="https://fielderusa.com">Book on fielderusa.com</a>'
+    });
+  });
+</script>
+</body>
+</html>
