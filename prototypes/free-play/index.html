@@ -231,6 +231,10 @@
   .time-grid button.blocked{color:#b6c0ba;background:repeating-linear-gradient(45deg,#fff 0 7px,#f2f4f3 7px 14px);text-decoration:line-through;cursor:not-allowed}
   .time-grid button.selected{background:#149a6b;border-color:#149a6b;color:#fff}
   .warn{background:#fff7e0;border:1px solid #f0d48a;color:#6b5200;border-radius:12px;padding:13px 16px;line-height:1.55;font-size:14px;margin:0 0 20px}
+
+  .post-tag{display:inline-block;background:#e6f5ee;color:#0d7a52;border-radius:999px;font-size:12px;font-weight:800;padding:4px 10px;margin-left:8px;vertical-align:2px}
+  .post-tag.closed{background:#eef1ef;color:#667085}
+  .composer .segmented{max-width:none;margin:0 0 18px}
   .composer{margin-top:20px;border-top:1px solid #eef1ef;padding-top:20px}
   .composer label{display:block;font-weight:700;font-size:14px;margin:0 0 8px}
   .composer input,.composer textarea{width:100%;border:1.5px solid #e3e8e5;border-radius:12px;font:inherit;font-size:16px;padding:12px 14px;margin-bottom:6px;color:#14201a}
@@ -419,6 +423,11 @@
       <div class="time-grid" id="durationGrid"></div>
       <div class="slots" id="slotList" hidden></div>
       <form class="composer" id="composer" hidden>
+        <label>Can players join you?</label>
+        <div class="segmented" role="tablist" aria-label="Can players join you">
+          <button type="button" id="tagOpen" aria-selected="true">Open to players</button>
+          <button type="button" id="tagClosed" aria-selected="false">Just sharing</button>
+        </div>
         <label for="postName">Your name</label>
         <input id="postName" type="text" placeholder="First name is fine" maxlength="40" autocomplete="name">
         <label for="postText">What are you doing?</label>
@@ -458,13 +467,13 @@
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/25/1787259010724-482cf873.jpg"}
   ];
   var POSTS = [
-    {id:1, field:0, day:19, time:"10:00 AM to 12:00 PM", name:"Maya", going:14, startHour:10,
+    {id:1, field:0, day:19, time:"10:00 AM to 12:00 PM", name:"Maya", going:14, startHour:10, openToPlayers:true,
      text:"Saturday pickup, 7v7 if numbers hold. All levels welcome. Bring a dark and a light shirt.",
      linkLabel:"Join the WhatsApp group", link:"#"},
-    {id:2, field:0, day:20, time:"9:00 to 11:00 AM", name:"Priya", going:6, startHour:9,
+    {id:2, field:0, day:20, time:"9:00 to 11:00 AM", name:"Priya", going:6, startHour:9, openToPlayers:false,
      text:"Small group training, then a short game at the end. Balls and cones provided.",
      linkLabel:"", link:""},
-    {id:3, field:1, day:20, time:"4:00 to 6:00 PM", name:"Jordan", going:9, startHour:16,
+    {id:3, field:1, day:20, time:"4:00 to 6:00 PM", name:"Jordan", going:9, startHour:16, openToPlayers:true,
      text:"Sunday small sided run. New players welcome, say hi when you arrive.",
      linkLabel:"Join the Facebook group", link:"#"}
   ];
@@ -561,7 +570,7 @@
       return {field:FREE_FIELDS[p.field].name,address:FREE_FIELDS[p.field].address,
         date:"2026-12-"+p.day,time:p.time,startHour:p.startHour,
         postedBy:p.name,going:p.going,description:p.text,
-        groupLink:p.link&&p.link!=="#"?p.link:null,type:"open-play",isPermit:false};
+        groupLink:p.link&&p.link!=="#"?p.link:null,type:"open-play",isPermit:false,openToPlayers:!!p.openToPlayers};
     });
     var el=document.getElementById("fielder-open-play");
     if(el) el.textContent=JSON.stringify(data,null,2);
@@ -577,10 +586,10 @@
     box.innerHTML=posts.map(function(p){
       return '<article class="post"><div class="post-head">'
         +'<span class="avatar" aria-hidden="true">'+esc(p.name[0].toUpperCase())+'</span>'
-        +'<span><b>'+esc(p.name)+'</b><span>Dec '+p.day+' &middot; '+p.time+'</span></span></div>'
+        +'<span><b>'+esc(p.name)+'</b><span class="post-tag'+(p.openToPlayers?'':' closed')+'">'+(p.openToPlayers?'Open to players':'Just sharing')+'</span><span style="display:block">Dec '+p.day+' &middot; '+p.time+'</span></span></div>'
         +'<p>'+esc(p.text)+'</p><div class="row">'
         +'<button class="pill-btn" type="button" data-going="'+p.id+'" aria-pressed="false">I am going &middot; '+p.going+'</button>'
-        +(p.link?'<a class="pill-btn link" href="'+esc(p.link)+'"'+(p.link==="#"?'':' target="_blank" rel="noopener"')+'>'+esc(p.linkLabel||"Join the group")+'</a>':'')
+        +(p.openToPlayers?'':'')+(p.link?'<a class="pill-btn link" href="'+esc(p.link)+'"'+(p.link==="#"?'':' target="_blank" rel="noopener"')+'>'+esc(p.linkLabel||"Join the group")+'</a>':'')
         +'</div></article>';
     }).join("");
   }
@@ -748,6 +757,13 @@
     selectedDuration=Number(b.getAttribute("data-duration"));
     renderSlots();
   });
+  var openToPlayers=true;
+  document.getElementById("tagOpen").addEventListener("click",function(){openToPlayers=true;syncTag();});
+  document.getElementById("tagClosed").addEventListener("click",function(){openToPlayers=false;syncTag();});
+  function syncTag(){
+    document.getElementById("tagOpen").setAttribute("aria-selected",openToPlayers?"true":"false");
+    document.getElementById("tagClosed").setAttribute("aria-selected",openToPlayers?"false":"true");
+  }
   var postText=document.getElementById("postText"), postUrl=document.getElementById("postUrl");
   function validUrl(v){
     if(!v) return true;
@@ -777,7 +793,7 @@
         :host.indexOf("facebook")!==-1?"Join the Facebook group":"Join the group";
     }
     POSTS.unshift({id:Date.now(),field:currentField,day:selectedSlot.day,time:selectedSlot.time,
-      name:document.getElementById("postName").value.trim()||"A player",going:1,startHour:Math.floor(selectedSlot.startHour),
+      name:document.getElementById("postName").value.trim()||"A player",going:1,startHour:Math.floor(selectedSlot.startHour),openToPlayers:openToPlayers,
       text:postText.value.trim(),linkLabel:label,link:url});
     postText.value=""; postUrl.value="";
     renderSlots(); renderFeed(); validatePost();
