@@ -113,6 +113,12 @@
   .sched-row .free{color:#0d7a52;font-weight:700}
 
 
+
+  .rules{margin:0;padding:0;list-style:none;color:#475467;font-size:16px;line-height:1.55}
+  .rules li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #eef1ef}
+  .rules li:last-child{border-bottom:0}
+  .rules li:before{content:"";position:absolute;left:2px;top:18px;width:8px;height:8px;border-radius:50%;background:#149a6b}
+  .rules a{color:#0d7a52;font-weight:700}
   .mini-cal{display:grid;grid-template-columns:34px repeat(8,1fr);gap:6px;align-items:start}
   .mini-cal .times{position:relative;height:210px;margin-top:44px}
   .mini-cal .times span{position:absolute;right:2px;transform:translateY(-50%);font-size:10px;color:#98a2b3;font-weight:600}
@@ -293,9 +299,14 @@
     </div>
 
     <h2 class="sec">How this works</h2>
-    <p class="body">This is a public field. There is nothing to book. When no permit is in use, it is free for casual drop-in play.</p>
-    <p class="body">Check the calendar below. Post what you are doing so others can join. If a permit is in use, permit holders have priority.</p>
-    <p class="body">Arlington permits go in more than 72 hours ahead, so open time in the next 72 hours is likely to stay open. See the <a href="https://field-reservations.arlingtonva.us/">county field schedule</a>.</p>
+    <ul class="rules">
+      <li>Anything open in the next few days with no permit is <b>free for drop-in play</b>, per <a href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">county rules</a>.</li>
+      <li>Small casual groups only, 10 people or less. School fields are open after school hours.</li>
+      <li>Structured games, practices, and events need a county permit.</li>
+      <li>Permit in use? Permit holders have priority.</li>
+      <li>Posting here is not a permit. It just tells other players you are coming.</li>
+    </ul>
+    <p class="body" style="margin-top:16px"><a id="countyCalLink" href="https://field-reservations.arlingtonva.us/">View this field on the county calendar</a></p>
 
     <div class="box" style="margin-top:36px">
       <div class="box-head"><b>Calendar</b><span class="open-dot"><i></i>Open today</span></div>
@@ -393,7 +404,7 @@
 
 <script>
   var FREE_FIELDS = [
-    {name:"Thomas Jefferson Park - Lower Field - Turf", where:"Arlington, VA", address:"3501 South 2nd Street, Arlington, VA 22204", tone:0},
+    {name:"Thomas Jefferson Park - Lower Field - Turf", where:"Arlington, VA", address:"3501 South 2nd Street, Arlington, VA 22204", tone:0, county:"https://field-reservations.arlingtonva.us/details/TJ/RECT_TJ_LOWER"},
     {name:"Barcroft Park - Field #5 - Turf", where:"Arlington, VA", address:"4200 South Four Mile Run Drive, Arlington, VA 22206", tone:1},
     {name:"Gunston Park - Synthetic Field - Turf", where:"Arlington, VA", address:"1401 28th Street South, Arlington, VA 22206", tone:2},
     {name:"Wakefield High School - Stadium - Turf", where:"Arlington, VA", address:"1325 S. Dinwiddie Street, Arlington, VA", tone:3},
@@ -499,6 +510,7 @@
     document.getElementById("listingTitle").textContent=f.name;
     document.getElementById("listingWhere").textContent=f.where;
     document.getElementById("listingAddress").textContent=f.address;
+    document.getElementById("countyCalLink").href=f.county||"https://field-reservations.arlingtonva.us/";
     renderMiniCal();
     renderFeed();
     document.getElementById("exploreView").hidden=true;
