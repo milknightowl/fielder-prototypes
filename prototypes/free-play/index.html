@@ -5,958 +5,645 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Free drop-in on Explore · Fielder concept</title>
-<meta name="description" content="A Fielder Explore concept with a Free drop-in tab for open public fields near you. Free drop-in, not $0.">
-<meta property="og:title" content="Free drop-in on Explore · Fielder concept">
-<meta property="og:description" content="Public fields near you, in their own tab on Fielder Explore.">
+<title>Fielder</title>
+<meta name="description" content="Find your next field.">
+<meta property="og:title" content="Fielder">
+<meta property="og:description" content="Find your next field.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://milknightowl.github.io/fielder-prototypes/prototypes/free-play/">
 <meta property="og:image" content="https://milknightowl.github.io/fielder-prototypes/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free drop-in on Explore · Fielder concept">
-<meta name="twitter:image" content="https://milknightowl.github.io/fielder-prototypes/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:#fff;color:#111;
-    font-family:Poppins,system-ui,-apple-system,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
-  }
+  body{margin:0;background:#f7f9f8;color:#14201a;font-family:Poppins,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  :focus-visible{outline:3px solid #0a7a42;outline-offset:2px;border-radius:8px}
   [hidden]{display:none!important}
+  :focus-visible{outline:3px solid #149a6b;outline-offset:2px}
 
-  /* concept bar */
-  .conceptbar{
-    position:sticky;top:12px;z-index:40;width:fit-content;max-width:calc(100vw - 24px);
-    margin:12px auto 0;background:rgba(255,255,255,.95);border:1px solid #ececec;
-    border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.07);backdrop-filter:blur(10px);
-    padding:6px 8px 6px 16px;display:flex;align-items:center;gap:14px;
-    font-size:13px;font-weight:500;color:#666;white-space:nowrap;
-  }
-  .conceptbar b{color:#111;font-weight:600}
-  .conceptbar a{text-decoration:none;color:#111;font-weight:600;padding:8px 12px;border-radius:999px}
-  .conceptbar a:hover{background:#f2f2f2}
-  .conceptbar a.live{background:#111;color:#fff}
-  @media(max-width:560px){.conceptbar{gap:4px;padding-left:12px;font-size:12px}.conceptbar .hide-s{display:none}}
+  /* Explore */
+  .hero{background:#062e22;color:#fff;padding:28px 20px 30px;position:relative;overflow:hidden}
+  .hero-in{max-width:1080px;margin:0 auto;position:relative}
+  .wordmark{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.16em;font-size:17px}
+  .wordmark svg{width:26px;height:26px}
+  .hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:34px 0 12px}
+  .hero h1 span{color:#e8b93c}
+  .hero p{color:#b9cdc2;font-size:17px;margin:0 0 26px}
+  .search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 6px 6px 20px;max-width:640px}
+  .search svg{flex:none;color:#149a6b}
+  .search input{border:0;outline:0;font:inherit;font-size:16px;width:100%;min-width:0;color:#14201a;background:transparent}
+  .search button{flex:none;border:0;background:#149a6b;color:#fff;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+  .chips{display:flex;gap:9px;overflow-x:auto;padding:18px 0 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;min-height:42px}
 
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
-  .hero{max-width:680px;margin:64px auto 40px;text-align:center}
-  .kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0a7a42;margin:0 0 14px}
-  h1{font-size:clamp(36px,6vw,54px);line-height:1.12;font-weight:600;letter-spacing:-.03em;margin:0 0 18px}
-  h1 .free{color:#0a7a42}
-  .hero p{font-size:18px;line-height:1.6;color:#444;margin:0}
-  .hero p b{color:#111}
+  .page{max-width:1080px;margin:0 auto;padding:22px 20px 110px}
+  .segmented{display:flex;background:#e9efec;border-radius:999px;padding:4px;max-width:460px;margin:0 auto 20px}
+  .segmented button{flex:1;border:0;background:transparent;border-radius:999px;min-height:46px;padding:10px 8px;font-size:15px;font-weight:500;color:#667085}
+  .segmented button[aria-selected="true"]{background:#fff;color:#14201a;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .filter-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+  .filters-btn{border:1px solid #d8e0db;background:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;min-height:44px}
+  .count{color:#667085;font-size:14px}
+  .sort{border:0;background:none;font-weight:600;font-size:14px;padding:10px 4px;min-height:44px}
 
-  /* Explore mock */
-  .app{
-    border:1px solid #e9e9e9;border-radius:28px;background:#fff;
-    box-shadow:0 24px 70px rgba(0,0,0,.08);overflow:hidden;
-  }
-  .app-head{padding:22px 28px 0}
-  .app-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .logo{display:inline-flex;align-items:center;gap:8px;color:#28a471;font-size:24px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
-  .logo svg{width:22px;height:auto}
-  .app-nav{display:flex;gap:22px;font-size:15px;font-weight:500;color:#555}
-  .app-nav .on{color:#111;font-weight:600}
-  @media(max-width:640px){.app-nav{display:none}}
-  .app-title{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:26px 0 4px}
-  .app-sub{color:#666;font-size:15px;margin:0 0 20px}
-
-  .search{
-    display:flex;align-items:center;gap:12px;border:1.5px solid #e3e3e3;border-radius:999px;
-    padding:6px 6px 6px 20px;max-width:640px;
-  }
-  .search svg{flex:none;color:#888}
-  .search input{
-    border:0;outline:0;font:inherit;font-size:16px;width:100%;min-width:0;color:#111;background:transparent;
-  }
-  .search button{
-    flex:none;border:0;background:#111;color:#fff;border-radius:999px;
-    min-height:44px;padding:10px 20px;font-weight:600;font-size:15px;
-  }
-
-  /* the tabs: this is the concept */
-  .tabs{
-    display:flex;gap:6px;background:#f2f2f2;border-radius:999px;padding:5px;
-    width:fit-content;max-width:100%;margin:24px 0 0;
-  }
-  .tab{
-    border:0;background:transparent;border-radius:999px;min-height:48px;
-    padding:11px 22px;font-size:16px;font-weight:500;color:#666;
-    display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
-  }
-  .tab[aria-selected="true"]{background:#111;color:#fff;font-weight:600}
-  .tab .pill{
-    background:#0a7a42;color:#fff;border-radius:999px;
-    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    padding:3px 9px;line-height:1.4;
-  }
-  .tab[aria-selected="true"] .pill{background:#28a471}
-  @media(max-width:560px){
-    .tabs{width:100%}
-    .tab{flex:1;justify-content:center;padding:11px 4px;font-size:14px;gap:6px}
-  }
-
-  .tab-note{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;
-    padding:20px 28px 0;font-size:15px;color:#555;line-height:1.55;
-  }
-  .tab-note b{color:#111}
-  .tab-note .count{color:#0a7a42;font-weight:700}
-
-  .grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;
-    padding:22px 28px 34px;
-  }
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:600px){.grid{grid-template-columns:1fr;padding:20px 20px 28px}.app-head{padding:20px 20px 0}.tab-note{padding:18px 20px 0}}
-
+  .grid{display:grid;grid-template-columns:1fr;gap:36px}
+  @media(min-width:760px){.grid{grid-template-columns:1fr 1fr;gap:40px 28px}}
+  @media(min-width:1020px){.grid{grid-template-columns:1fr 1fr 1fr}}
   .card{text-align:left;border:0;background:none;padding:0;width:100%}
-  .thumb{
-    position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;
-    background:#dff0e4;
-  }
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .thumb svg.field{width:100%;height:100%;display:block}
-  .badge{
-    position:absolute;top:14px;left:14px;z-index:2;
-    background:#0a7a42;color:#fff;border-radius:999px;
-    font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
-    padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);
-  }
-  .badge.quiet{background:rgba(255,255,255,.94);color:#111;letter-spacing:0;text-transform:none;font-size:13px;font-weight:600}
-  .card h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:16px 0 3px}
-  .card .where{color:#666;font-size:15px;margin:0 0 3px}
-  .card .meta{color:#888;font-size:14px;margin:0 0 10px}
-  .price{font-size:16px;margin:0;color:#333}
-  .price b{color:#111;font-weight:700}
-  .price .free-word{color:#0a7a42;font-size:18px}
-  .price span{color:#777}
-  .card .status{font-size:14px;color:#0a7a42;font-weight:500;margin:5px 0 0}
-  .card:hover h3{text-decoration:underline;text-underline-offset:3px}
+  .photo{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#dff0e4}
+  .photo img,.photo svg.field{width:100%;height:100%;object-fit:cover;display:block}
+  .badge{position:absolute;top:14px;left:14px;background:#149a6b;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:6px 12px}
+  .badge.amber{background:#f59e0b}
+  .heart{position:absolute;top:12px;right:14px;color:#fff;font-size:22px;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+  .dots i:first-child{background:#fff;width:9px;height:9px}
+  .card h2{font-size:20px;font-weight:700;line-height:1.3;margin:16px 0 5px}
+  .card .where{color:#667085;font-size:15px;margin:0 0 12px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .tag{border:1px solid #dfe7e2;background:#fff;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:500}
+  .card .rule{border:0;border-top:1px solid #e3e8e5;margin:0 0 14px}
+  .price-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .price{font-size:17px;margin:0}
+  .price b{font-weight:800}
+  .price span{color:#667085;font-size:14px}
+  .price .free{color:#0d7a52}
+  .book{border:0;background:#149a6b;color:#fff;border-radius:12px;padding:12px 24px;font-weight:700;font-size:15px;min-height:48px}
+  .book.outline{background:#fff;color:#0d7a52;border:1.5px solid #149a6b}
 
-  .empty{padding:10px 28px 40px;color:#666;font-size:16px}
+  .footer{background:#062e22;color:#fff;padding:44px 20px 110px}
+  .footer-in{max-width:1080px;margin:0 auto}
+  .footer p{color:#b9cdc2;line-height:1.6;max-width:420px}
+  .footer .fine{font-size:13px;color:#8aa79a}
 
-  /* detail sheet */
-  .scrim{
-    position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:60;
-    display:flex;align-items:flex-end;justify-content:center;padding:0;
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e3e8e5;
+    display:flex;justify-content:space-around;padding:10px 20px max(12px,env(safe-area-inset-bottom));
   }
+  .bottom-nav span{color:#98a2b3;display:flex}
+  .bottom-nav .active{color:#149a6b}
+  .bottom-nav svg{width:26px;height:26px}
+
+  /* Listing */
+  .listing{max-width:760px;margin:0 auto;padding:18px 20px 120px}
+  .back{border:0;background:none;font-weight:600;font-size:15px;padding:10px 0;min-height:44px;color:#344054}
+  .listing .photo{aspect-ratio:4/3;margin-top:6px}
+  .view-photos{position:absolute;right:14px;bottom:14px;background:#fff;border:0;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:600;min-height:40px}
+  .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:24px}
+  .listing h1{font-size:clamp(27px,5vw,34px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0}
+  .share{flex:none;border:1px solid #d8e0db;background:#fff;border-radius:999px;padding:10px 17px;font-weight:600;font-size:14px;min-height:44px;color:#344054}
+  .loc-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 22px;color:#667085}
+  .today{background:#e6f5ee;color:#0d7a52;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
+  .listing hr{border:0;border-top:1px solid #e3e8e5;margin:0 0 22px}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+  .specs small{display:block;color:#98a2b3;font-size:13px;font-weight:600;margin-bottom:4px}
+  .specs b{font-size:16px}
+  .listing h2.sec{font-size:21px;font-weight:800;margin:36px 0 14px}
+  .listing p.body{color:#475467;font-size:16px;line-height:1.65;margin:0 0 14px}
+  .listing p.body a{color:#0d7a52;font-weight:700}
+  .box{background:#fff;border:1px solid #e3e8e5;border-radius:16px;padding:20px}
+  .box-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px}
+  .box-head b{font-size:17px}
+  .open-dot{color:#0d7a52;font-size:14px;font-weight:600}
+  .open-dot i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#149a6b;margin-right:7px}
+  .sched-row{display:flex;justify-content:space-between;gap:14px;padding:11px 10px;border-radius:10px;color:#475467;font-size:15px}
+  .sched-row.today-row{background:#f2f4f3;color:#14201a;font-weight:700}
+  .sched-row .free{color:#0d7a52;font-weight:700}
+
+  .post{padding:16px 0;border-bottom:1px solid #eef1ef}
+  .post:last-child{border-bottom:0;padding-bottom:2px}
+  .post-head{display:flex;gap:11px;align-items:center;margin-bottom:8px}
+  .avatar{flex:none;width:38px;height:38px;border-radius:50%;background:#149a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .post-head b{display:block;line-height:1.3}
+  .post-head span{color:#98a2b3;font-size:13px}
+  .post p{color:#344054;line-height:1.6;margin:0 0 12px}
+  .post .row{display:flex;flex-wrap:wrap;gap:9px}
+  .pill-btn{border:1.5px solid #14201a;background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;min-height:42px;text-decoration:none;display:inline-flex;align-items:center}
+  .pill-btn.link{border-color:#149a6b;color:#0d7a52}
+  .pill-btn[aria-pressed="true"]{background:#14201a;color:#fff}
+
+  .map{border-radius:16px;overflow:hidden;background:#e6f0e9;aspect-ratio:16/9;position:relative}
+  .map svg{width:100%;height:100%;display:block}
+  .address-row{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:14px;color:#475467}
+  .address-row a{color:#0d7a52;font-weight:700;text-decoration:none;white-space:nowrap}
+  .operator{display:flex;gap:16px;align-items:center}
+  .operator .avatar{width:52px;height:52px;font-size:19px;background:#062e22}
+  .operator p{color:#475467;line-height:1.6;margin:0 0 14px}
+  .outline-btn{border:1.5px solid #d8e0db;background:#fff;border-radius:12px;padding:11px 18px;font-weight:700;font-size:14px;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
+
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e3e8e5;
+    padding:14px 20px max(16px,env(safe-area-inset-bottom));
+  }
+  .sticky-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .sticky-bar .price{font-size:18px}
+  .sticky-bar .book{padding:14px 26px;border-radius:14px}
+
+  /* Calendar sheet, like the booking sheet */
+  .scrim{position:fixed;inset:0;z-index:50;background:rgba(6,46,34,.45);display:flex;align-items:flex-end;justify-content:center}
   @media(min-width:700px){.scrim{align-items:center;padding:24px}}
-  .sheet{
-    background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;
-    border-radius:28px 28px 0 0;padding:14px 28px 34px;
-  }
-  @media(min-width:700px){.sheet{border-radius:28px}}
-  .sheet .grab{width:44px;height:5px;border-radius:999px;background:#ddd;margin:4px auto 20px}
-  .sheet .thumb{margin-bottom:22px}
-  .sheet h2{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0 0 6px}
-  .sheet .where{color:#666;margin:0 0 18px;font-size:16px}
-  .sheet .free-line{
-    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
-    background:#eef7f1;border-radius:16px;padding:16px 18px;margin:0 0 20px;
-  }
-  .sheet .free-line b{color:#0a7a42;font-size:22px}
-  .sheet .free-line span{color:#33523f;font-size:15px}
-  .sheet p.body{font-size:16px;line-height:1.65;color:#333;margin:0 0 16px}
-  .sheet .fine{font-size:14px;line-height:1.6;color:#777;margin:0 0 24px}
-  .sheet .actions{display:grid;gap:10px}
-  .btn{
-    display:flex;align-items:center;justify-content:center;min-height:54px;
-    border-radius:999px;border:1.5px solid #111;background:#fff;color:#111;
-    font-size:16px;font-weight:600;text-decoration:none;padding:13px 22px;text-align:center;
-  }
-  .btn.solid{background:#111;color:#fff}
-  .btn.green{background:#0a7a42;border-color:#0a7a42;color:#fff}
-  .sheet .close{
-    display:block;margin:14px auto 0;border:0;background:none;color:#666;
-    font-size:15px;font-weight:500;padding:10px 18px;min-height:44px;
-  }
+  .sheet{background:#fff;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 22px 28px}
+  @media(min-width:700px){.sheet{border-radius:24px}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .sheet-head h2{font-size:21px;font-weight:800;margin:0}
+  .close{border:0;background:#f2f4f3;width:42px;height:42px;border-radius:50%;font-size:19px;flex:none}
+  .sheet .sub{color:#667085;margin:6px 0 20px}
+  .sheet .segmented{max-width:none;margin-bottom:24px}
+  .month{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .month b{font-size:17px}
+  .month span{color:#98a2b3;font-size:20px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+  .cal .dow{color:#98a2b3;font-size:12px;font-weight:700;padding:6px 0}
+  .cal button{border:0;background:#fff;border-radius:12px;min-height:52px;padding:7px 2px;font-weight:600;color:#14201a}
+  .cal button small{display:block;font-size:11px;font-weight:600;margin-top:2px}
+  .cal button.likely{background:#e6f5ee;color:#0d7a52}
+  .cal button.likely small{color:#149a6b}
+  .cal button.future{color:#98a2b3}
+  .cal button.future small{color:#b6c0ba}
+  .cal button.past{color:#c4ccc7;background:repeating-linear-gradient(45deg,#f7f9f8 0 6px,#eef1ef 6px 12px)}
+  .cal button.selected{background:#149a6b;color:#fff}
+  .cal button.selected small{color:#fff}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 20px;color:#667085;font-size:13px;margin:18px 0 4px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+  .legend .l1{background:#149a6b}.legend .l2{background:#e6f5ee;border:1px solid #bfe3d2}.legend .l3{background:#eef1ef}
 
-  /* happening strip + community feed */
-  .happening{padding:4px 28px 0}
-  .happening h3{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0a7a42;margin:18px 0 12px}
-  .happening-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
-  .happening-row::-webkit-scrollbar{display:none}
-  .happen{
-    flex:0 0 270px;text-align:left;border:1.5px solid #e7e7e7;border-radius:18px;
-    background:#fff;padding:16px 18px;
-  }
-  .happen:hover{border-color:#0a7a42}
-  .happen .when{font-size:13px;font-weight:700;color:#0a7a42;margin:0 0 6px}
-  .happen .what{font-size:16px;font-weight:600;line-height:1.4;margin:0 0 4px}
-  .happen .who{font-size:14px;color:#666;margin:0}
-  @media(max-width:600px){.happening{padding:4px 20px 0}}
+  .slots{display:grid;gap:10px;margin-top:6px}
+  .slot{display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;border:1.5px solid #e3e8e5;background:#fff;border-radius:14px;padding:15px 17px;min-height:58px}
+  .slot b{display:block;font-size:15px}
+  .slot span{color:#667085;font-size:13px}
+  .slot .tag{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;background:#e6f5ee;color:#0d7a52}
+  .slot.pickup{border-color:#bfe3d2;background:#f4faf6}
+  .slot.pickup .tag{background:#149a6b;color:#fff}
+  .slot.permit{color:#98a2b3;background:repeating-linear-gradient(45deg,#fff 0 8px,#f7f9f8 8px 16px)}
+  .slot.permit .tag{background:#eef1ef;color:#667085}
+  .slot.future{opacity:.6}
+  .slot.selected{outline:3px solid #149a6b}
 
-  /* listing page: calendar first, no checkout */
-  .listing{padding:8px 28px 36px}
-  @media(max-width:600px){.listing{padding:8px 20px 30px}}
-  .back{border:0;background:none;color:#111;font-weight:600;font-size:15px;padding:12px 0;min-height:44px}
-  .listing h2{font-size:clamp(26px,4vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:6px 0 6px}
-  .listing .where{color:#666;font-size:16px;margin:0 0 18px}
-  .listing .free-line{
-    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
-    background:#eef7f1;border-radius:16px;padding:16px 18px;margin:0 0 16px;
-  }
-  .listing .free-line b{color:#0a7a42;font-size:22px}
-  .listing .free-line span{color:#33523f;font-size:15px}
-  .not-permit{
-    border:1.5px solid #f0d9a8;background:#fff8ea;border-radius:16px;
-    padding:16px 18px;font-size:15px;line-height:1.6;color:#5c4a1f;margin:0 0 30px;
-  }
-  .not-permit b{color:#111}
-  .listing h3.sec{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:34px 0 6px}
-  .listing p.sec-sub{color:#666;font-size:15px;line-height:1.6;margin:0 0 18px;max-width:640px}
-  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:16px}
-  .days::-webkit-scrollbar{display:none}
-  .day{
-    flex:none;border:1.5px solid #e3e3e3;background:#fff;border-radius:16px;
-    min-width:76px;min-height:64px;padding:10px 12px;text-align:center;color:#555;
-  }
-  .day small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-  .day b{font-size:19px;color:#111}
-  .day[aria-selected="true"]{background:#111;border-color:#111;color:#ccc}
-  .day[aria-selected="true"] b{color:#fff}
-  .slots{display:grid;gap:10px}
-  .slot{
-    display:flex;align-items:center;gap:16px;text-align:left;width:100%;
-    border:1.5px solid #e7e7e7;border-radius:18px;background:#fff;padding:16px 18px;
-  }
-  .slot .time{flex:none;width:118px;font-weight:700;font-size:15px;line-height:1.4}
-  .slot .time small{display:block;font-weight:500;color:#888;font-size:13px}
-  .slot .what{flex:1;min-width:0}
-  .slot .what b{display:block;font-size:16px;line-height:1.4}
-  .slot .what span{font-size:14px;color:#666;line-height:1.5}
-  .slot .tag{flex:none;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px}
-  .slot.open{border-style:dashed}
-  .slot.open:hover{border-color:#0a7a42}
-  .slot.open .tag{background:#eef7f1;color:#0a7a42}
-  .slot.community{background:#f4faf6;border-color:#cfe8d8}
-  .slot.community .tag{background:#0a7a42;color:#fff}
-  .slot.permit{background:#f7f7f7;color:#888}
-  .slot.permit .tag{background:#e7e7e7;color:#666}
-  .slot.selected{outline:3px solid #0a7a42;outline-offset:1px}
-  @media(max-width:600px){.slot{align-items:flex-start}.slot .time{width:92px}.slot .tag{display:none}}
-
-  .composer{border:1.5px solid #e3e3e3;border-radius:20px;padding:20px;margin-top:18px}
-  .composer .marking{font-size:15px;color:#555;margin:0 0 14px;line-height:1.55}
-  .composer .marking b{color:#0a7a42}
-  .composer label{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
-  .composer textarea,.composer input{
-    width:100%;border:1.5px solid #e3e3e3;border-radius:14px;font:inherit;font-size:16px;
-    padding:13px 15px;color:#111;background:#fff;margin-bottom:6px;
-  }
-  .composer textarea{min-height:96px;resize:vertical;line-height:1.55}
-  .composer .hint{display:flex;justify-content:space-between;gap:14px;font-size:13px;color:#888;margin:0 0 16px;line-height:1.5}
-  .composer .hint .bad{color:#b3261e;font-weight:600}
-  .composer .btn{width:100%}
-  .composer .btn[disabled]{background:#ccc;border-color:#ccc;cursor:not-allowed}
-
-  .feed{display:grid;gap:14px}
-  .post{border:1.5px solid #ececec;border-radius:20px;padding:18px 20px}
-  .post-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-  .avatar{
-    flex:none;width:42px;height:42px;border-radius:50%;background:#0a7a42;color:#fff;
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
-  }
-  .post-head b{display:block;font-size:16px;line-height:1.3}
-  .post-head span{font-size:14px;color:#777}
-  .post p{font-size:16px;line-height:1.65;color:#222;margin:0 0 14px}
-  .post .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-  .chip{
-    display:inline-flex;align-items:center;min-height:42px;border-radius:999px;
-    border:1.5px solid #111;background:#fff;color:#111;text-decoration:none;
-    font-size:14px;font-weight:600;padding:9px 16px;
-  }
-  .chip.link{border-color:#0a7a42;color:#0a7a42}
-  .chip[aria-pressed="true"]{background:#111;color:#fff}
-
-  .confidence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}
-  @media(max-width:600px){.confidence{grid-template-columns:1fr}}
-  .confidence div{border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.55}
-  .confidence .solid-zone{background:#0a7a42;color:#fff}
-  .confidence .future-zone{background:#f4f4f4;color:#555;border:1.5px dashed #cfcfcf}
-  .confidence b{display:block;font-size:16px;margin-bottom:4px}
-  .confidence .future-zone b{color:#111}
-  .day.future-day{opacity:.55;border-style:dashed}
-  .day.future-day[aria-selected="true"]{opacity:1}
-  .slot.future-slot{opacity:.62}
-  .slot.future-slot .tag{background:#eee;color:#666}
-  .rules{margin:0 0 22px;padding-left:20px;color:#333;font-size:16px;line-height:1.65}
-  .rules li{margin-bottom:9px}
-  .config{
-    border:1.5px solid #e7e7e7;border-radius:18px;padding:18px 20px;margin:14px 0 0;
-    font-size:15px;line-height:1.7;color:#444;
-  }
-  .config b{color:#111}
-  .config code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:#f4f4f4;border-radius:6px;padding:2px 7px;color:#111}
-
-  /* notes under the mock */
-  .notes{max-width:680px;margin:88px auto 0}
-  .notes h2{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
-  .notes .lede{font-size:17px;line-height:1.65;color:#444;margin:0 0 36px}
-  .point{display:grid;grid-template-columns:34px 1fr;gap:8px;margin-bottom:30px}
-  .point .spark{font-size:20px;line-height:1.5}
-  .point h3{font-size:18px;font-weight:600;margin:0 0 5px}
-  .point p{font-size:16px;line-height:1.65;color:#333;margin:0}
-  .point p b{color:#0a7a42}
-
-  .compare{
-    display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 36px;
-  }
-  @media(max-width:560px){.compare{grid-template-columns:1fr}}
-  .compare div{border:1.5px solid #e7e7e7;border-radius:18px;padding:18px 20px}
-  .compare .no{color:#999}
-  .compare .yes{border-color:#0a7a42;background:#eef7f1}
-  .compare small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
-  .compare .no small{color:#aaa}
-  .compare .yes small{color:#0a7a42}
-  .compare .line{font-size:19px;font-weight:600}
-  .compare .no .line{text-decoration:line-through;text-decoration-thickness:2px}
-  .compare p{margin:6px 0 0;font-size:14px;line-height:1.55;color:#666}
-
-  .footer{max-width:680px;margin:88px auto 0;border-top:1px solid #ececec;padding-top:36px;text-align:center}
-  .footer .logo{justify-content:center}
-  .footer p{color:#666;font-size:15px;line-height:1.65;margin:16px 0 24px}
-  .footer .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .footer .btn{min-height:50px;font-size:15px;padding:12px 22px}
+  .composer{margin-top:20px;border-top:1px solid #eef1ef;padding-top:20px}
+  .composer label{display:block;font-weight:700;font-size:14px;margin:0 0 8px}
+  .composer input,.composer textarea{width:100%;border:1.5px solid #e3e8e5;border-radius:12px;font:inherit;font-size:16px;padding:12px 14px;margin-bottom:6px;color:#14201a}
+  .composer textarea{min-height:84px;resize:vertical;line-height:1.55}
+  .hint{display:flex;justify-content:space-between;gap:12px;color:#98a2b3;font-size:13px;margin:0 0 16px}
+  .hint .bad{color:#b3261e;font-weight:700}
+  .composer .book{width:100%;padding:15px}
+  .composer .book[disabled]{background:#c9d8d0;cursor:not-allowed}
+  .posted{background:#e6f5ee;color:#0d5c3d;border-radius:12px;padding:14px 16px;line-height:1.55;margin-top:18px}
 </style>
 </head>
 <body>
 
-<div class="conceptbar">
-  <span><b>Concept</b><span class="hide-s"> · Fielder prototypes</span></span>
-  <a href="../../">All prototypes</a>
-  <a class="live" href="https://fielderusa.com">Open fielderusa.com</a>
-</div>
-
-<main class="wrap">
+<!-- Explore -->
+<div id="exploreView">
   <header class="hero">
-    <p class="kicker">Explore, with a free drop-in tab</p>
-    <h1>Public fields near you. <span class="free">Free drop-in.</span></h1>
-    <p>Bookable fields stay where they are. Open public fields get their own tab on Explore, clearly marked free. Tap the tab and you see every public field in your area. <b>Where a price would go, it says Free drop-in.</b> Tap a field and you get a community calendar, not a checkout.</p>
+    <div class="hero-in">
+      <div class="wordmark">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 9l5 4-2 6h-6l-2-6z" fill="#fff" stroke="none"/><path d="M16 3v6M27 11l-6 2M23 27l-4-8M9 27l4-8M5 11l6 2"/></svg>
+        FIELDER
+      </div>
+      <h1>Find your next<br><span>field.</span></h1>
+      <p>Search real fields near you and book by the hour.</p>
+      <form class="search" id="searchForm">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <input id="searchInput" type="search" placeholder="Search by city, ZIP, or field name" aria-label="Search by city, ZIP, or field name">
+        <button type="submit" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
+      </form>
+      <div class="chips">
+        <button class="chip" type="button">Near me</button>
+        <button class="chip" type="button">Soccer</button>
+        <button class="chip" type="button">Turf</button>
+        <button class="chip" type="button">Indoor</button>
+      </div>
+    </div>
   </header>
 
-  <!-- Explore mock -->
-  <section class="app" aria-label="Fielder Explore concept">
-    <div class="app-head">
-      <div class="app-top">
-        <a class="logo" href="https://fielderusa.com" aria-label="Fielder">
-          <svg viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="26" height="35" rx="3"/><path d="M10 2.5v7h12v-7"/><path d="M10 37.5v-7h12v7"/><path d="M3 20h26"/><circle cx="16" cy="20" r="4.8" fill="#fff"/></svg>
-          <span>fielder</span>
-        </a>
-        <nav class="app-nav" aria-label="Fielder">
-          <span class="on">Explore</span><span>Bookings</span><span>Saved</span><span>Profile</span>
-        </nav>
-      </div>
-
-      <h2 class="app-title">Explore</h2>
-      <p class="app-sub">Fields near Arlington, VA</p>
-
-      <form class="search" id="searchForm">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="searchInput" type="search" value="Arlington, VA" aria-label="Search by place or field name" autocomplete="off">
-        <button type="submit">Search</button>
-      </form>
-
-      <div class="tabs" role="tablist" aria-label="Field type">
-        <button class="tab" role="tab" id="tab-bookable" aria-selected="false" aria-controls="panel-bookable">Bookable fields</button>
-        <button class="tab" role="tab" id="tab-free" aria-selected="true" aria-controls="panel-free">Free drop-in <span class="pill">Free</span></button>
-      </div>
+  <main class="page">
+    <div class="segmented" role="tablist" aria-label="Field type">
+      <button type="button" role="tab" id="tabBookable" aria-selected="false">Bookable</button>
+      <button type="button" role="tab" id="tabFree" aria-selected="true">Free drop-in</button>
     </div>
-
-    <!-- Free play panel -->
-    <div id="panel-free" role="tabpanel" aria-labelledby="tab-free">
-      <p class="tab-note"><span class="count" id="freeCount">6 public fields near Arlington, VA</span><span>Open to the public for casual play when no permit is in use. No booking. No charge.</span></p>
-      <div class="happening">
-        <h3>Happening near you</h3>
-        <div class="happening-row" id="happeningRow"></div>
-      </div>
-      <div class="grid" id="freeGrid"></div>
-      <p class="empty" id="freeEmpty" hidden>No public fields match that search yet. Try Arlington.</p>
+    <div class="filter-row">
+      <button class="filters-btn" type="button">More filters</button>
+      <span class="count" id="countLabel">6 fields</span>
+      <button class="sort" type="button">Sort</button>
     </div>
-
-    <!-- Bookable panel -->
-    <div id="panel-bookable" role="tabpanel" aria-labelledby="tab-bookable" hidden>
-      <p class="tab-note"><span class="count">Bookable on Fielder</span><span>Reserve a time, get approved, and the field is yours. Prices are per hour.</span></p>
-      <div class="grid" id="bookableGrid"></div>
-    </div>
-
-    <!-- Public field listing: calendar and community feed, no checkout -->
-    <div id="panel-listing" hidden>
-      <div class="listing">
-        <button class="back" id="listingBack" type="button">&larr; All public fields</button>
-        <h2 id="listingTitle"></h2>
-        <p class="where" id="listingWhere"></p>
-        <div class="free-line"><b>Free drop-in</b><span>Casual play. No booking, no charge.</span></div>
-        <p class="not-permit"><b>This calendar is not a permit.</b> It is the community sharing who is going and when. Arlington County does not honor these blocks. Permit holders have priority, and organized games, practices, and special events still need a county permit.</p>
-
-        <h3 class="sec">Community calendar</h3>
-        <p class="sec-sub">The calendar runs into the future, but color tells you how much to trust it. Tap an open slot to mark it and tell people what you are doing.</p>
-        <div class="confidence">
-          <div class="solid-zone"><b>Next 72 hours: likely open</b>Solid green. About 90% locked in, because Arlington permits have to be in more than 72 hours ahead.</div>
-          <div class="future-zone"><b>Beyond 72 hours: could change</b>Faded. Empty only means no permit has been entered yet. Check back inside 72 hours.</div>
-        </div>
-        <div class="days" id="dayRow" role="tablist" aria-label="Day"></div>
-        <div class="slots" id="slotList"></div>
-
-        <form class="composer" id="composer">
-          <p class="marking" id="markingLine">Pick an open slot above, then post what is happening.</p>
-          <label for="postName">Your name</label>
-          <input id="postName" type="text" placeholder="First name is fine" autocomplete="name" maxlength="40">
-          <label for="postText">What are you doing?</label>
-          <textarea id="postText" maxlength="280" placeholder="Pickup run, small sided, all levels welcome. Bring a dark and a light shirt. We need a keeper."></textarea>
-          <p class="hint"><span id="postHint">20 characters minimum, so people know what to expect.</span><span id="postCount">0 / 280</span></p>
-          <label for="postUrl">Group link, optional</label>
-          <input id="postUrl" type="url" placeholder="WhatsApp, Facebook, or pickup group link" inputmode="url">
-          <p class="hint"><span>Attach a link so people can join your group.</span><span id="urlHint"></span></p>
-          <button class="btn green" id="postButton" type="submit" disabled>Mark this slot and post</button>
-        </form>
-
-        <h3 class="sec">Who is playing here</h3>
-        <p class="sec-sub">Public posts from players at this field. Anyone can read them and say they are going.</p>
-        <div class="feed" id="feedList"></div>
-
-        <h3 class="sec">How Arlington County fields work</h3>
-        <ul class="rules">
-          <li><b>Permits go in more than 72 hours ahead.</b> So if a time in the next 72 hours shows no permit, it is likely open for drop-in play where drop-in rules allow it.</li>
-          <li><b>Beyond 72 hours, empty can change.</b> It only means no permit has been entered yet. That is why those days are faded.</li>
-          <li><b>Permit holders have priority.</b> If a permitted group shows up, they get the field.</li>
-          <li><b>Organized games, practices, and events need a county permit.</b> Drop-in is casual play.</li>
-          <li><b>Community blocks are not permits.</b> Marking a slot here tells other players your plan. The county does not honor it.</li>
-          <li>School use, weather closures, and maintenance can still affect a field, even inside 72 hours.</li>
-        </ul>
-        <p class="sec-sub" id="listingFine"></p>
-        <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn green" href="https://field-reservations.arlingtonva.us/">County field schedule</a>
-          <a class="btn" href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">County rules for athletic fields</a>
-          <a class="btn solid" href="https://fielderusa.com">Need a guaranteed time? Book on Fielder</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Concept notes -->
-  <section class="notes">
-    <h2>How it reads</h2>
-    <p class="lede">One tab does the work. People who want a guaranteed time book a field. People who just want to play see what is open and free near them.</p>
-
-    <div class="compare" aria-label="Price label comparison">
-      <div class="no">
-        <small>Not this</small>
-        <span class="line">$0.00 / hour</span>
-        <p>Reads like a pricing bug. It also implies you can book the field for free.</p>
-      </div>
-      <div class="yes">
-        <small>This</small>
-        <span class="line">Free drop-in</span>
-        <p>Plain words. It says what it costs and how it works, in the spot where a price would go. Just show up and play.</p>
-      </div>
-    </div>
-
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>Free is the label, everywhere</h3>
-        <p>The tab carries a <b>Free</b> pill. Every card carries a <b>Free drop-in</b> badge. The price line says <b>Free drop-in</b>. Nobody has to guess.</p>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>Separate tab, separate promise</h3>
-        <p>Public fields never mix into bookable results. A free field is not a rental, and a rental is not free play. Keeping them apart protects both.</p>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>The listing is a calendar, not a checkout</h3>
-        <p>Tap a public field and there is no price, no request button, no payment. Just the week: when the field looks open, when a permit is in use, and when people are already going.</p>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>Mark a slot, post in public</h3>
-        <p>Anyone can mark an open slot and leave a public comment, with a <b>20 character minimum</b> so posts actually say something. Attach a WhatsApp, Facebook, or pickup group link. Multiple groups can mark the same time. It is a feed of who is playing where, when, and what they are doing.</p>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>Crowdsourced, and clear about it</h3>
-        <p>Availability comes from players reporting what they see. Every listing says it plainly: <b>this is not a permit</b>, and the county does not honor these blocks. The community coordinates. The county still runs the field.</p>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>Color shows confidence</h3>
-        <p>Arlington permits have to be in more than 72 hours ahead. So the next 72 hours render <b>solid green, about 90% locked in</b>. Further out renders faded, because a permit can still land there. The calendar can show the future without overselling it.</p>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>One public template, configured per place</h3>
-        <p>Marking a field public swaps the regular listing page for this one. No description block, no price, no checkout. Each county or operator fills in the same few settings, so the page repeats without new design work.</p>
-        <div class="config">
-          <b>Public field config, Arlington example</b><br>
-          Operator: <code>Arlington County DPR</code><br>
-          Permit lead time: <code>72 hours</code> · Confidence window: <code>next 72 hours</code><br>
-          Drop-in allowed: <code>where rules allow</code> · Permit holders: <code>priority</code><br>
-          Rules link: <code>county athletic fields page</code><br>
-          Schedule link: <code>field-reservations.arlingtonva.us</code>
-        </div>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>Honest about the rules</h3>
-        <p>Every public listing says permit holders have priority, and organized games and practices need a county permit. Fielder shows the field. The county runs the field.</p>
-      </div>
-    </div>
-    <div class="point">
-      <span class="spark" aria-hidden="true">&#10022;</span>
-      <div>
-        <h3>Why it helps Fielder</h3>
-        <p>Free play brings players to Explore every week, not just when they need to rent. When they do need a guaranteed time, the bookable tab is one tap away.</p>
-      </div>
-    </div>
-  </section>
+    <div class="grid" id="grid"></div>
+  </main>
 
   <footer class="footer">
-    <a class="logo" href="https://fielderusa.com" aria-label="Fielder">
-      <svg viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="26" height="35" rx="3"/><path d="M10 2.5v7h12v-7"/><path d="M10 37.5v-7h12v7"/><path d="M3 20h26"/><circle cx="16" cy="20" r="4.8" fill="#fff"/></svg>
-      <span>fielder</span>
-    </a>
-    <p>This is a concept page. The bookable fields above are live on Fielder today. The Arlington public fields are shown from public county information, as an example of the free drop-in tab.</p>
-    <div class="row">
-      <a class="btn solid" href="https://fielderusa.com">See the real product</a>
-      <a class="btn" href="../../">Back to all prototypes</a>
+    <div class="footer-in">
+      <div class="wordmark">
+        <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 9l5 4-2 6h-6l-2-6z" fill="#fff" stroke="none"/></svg>
+        FIELDER
+      </div>
+      <p>Find and book sports fields by the hour. Simple, transparent, and built for players.</p>
+      <p class="fine">© 2026 Fielder. All rights reserved.</p>
     </div>
   </footer>
-</main>
 
-<!-- Listing detail -->
+  <nav class="bottom-nav" aria-label="Main">
+    <span class="active"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+  </nav>
+</div>
+
+<!-- Listing -->
+<div id="listingView" hidden>
+  <main class="listing">
+    <button class="back" id="backBtn" type="button">&larr; Back to Search</button>
+    <div class="photo" id="listingPhoto"></div>
+
+    <div class="title-row">
+      <h1 id="listingTitle"></h1>
+      <button class="share" type="button">Share</button>
+    </div>
+    <div class="loc-row">
+      <span id="listingWhere"></span>
+      <span class="today">Today: Open for drop-in</span>
+    </div>
+    <hr>
+    <div class="specs">
+      <div><small>Surface</small><b>Artificial Turf</b></div>
+      <div><small>Type</small><b>Soccer</b></div>
+      <div><small>Field Size</small><b>11v11</b></div>
+    </div>
+
+    <h2 class="sec">About this field</h2>
+    <p class="body">Public field. Free for casual drop-in play when no permit is in use. There is nothing to book here.</p>
+    <p class="body">Arlington permits go in more than 72 hours ahead, so open time in the next 72 hours is likely to stay open. See the <a href="https://field-reservations.arlingtonva.us/">county field schedule</a>.</p>
+
+    <div class="box" style="margin-top:36px">
+      <div class="box-head"><b>Weekly Schedule</b><span class="open-dot"><i></i>Open</span></div>
+      <div id="schedRows"></div>
+    </div>
+
+    <h2 class="sec">Who's playing</h2>
+    <div class="box" id="feedBox"></div>
+
+    <h2 class="sec">Location</h2>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+        <rect width="640" height="360" fill="#e8f0e6"/>
+        <path d="M0 250 C160 210 260 300 640 190 L640 360 L0 360Z" fill="#d7e8d2"/>
+        <path d="M-20 120 H660M120 -20 V380M330 -20 V380M520 -20 V380" stroke="#fff" stroke-width="22"/>
+        <path d="M-20 120 H660M120 -20 V380M330 -20 V380M520 -20 V380" stroke="#cfdccf" stroke-width="2"/>
+        <circle cx="330" cy="170" r="34" fill="rgba(20,154,107,.18)"/>
+        <path d="M330 205s-26-22-26-42a26 26 0 1 1 52 0c0 20-26 42-26 42z" fill="#149a6b"/>
+        <circle cx="330" cy="163" r="10" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="address-row">
+      <span id="listingAddress"></span>
+      <a href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">Get Directions</a>
+    </div>
+
+    <h2 class="sec">Operated by Arlington County</h2>
+    <div class="box operator">
+      <span class="avatar" aria-hidden="true">A</span>
+      <div>
+        <p>This is a public field managed by Arlington County. Permit holders have priority.</p>
+        <a class="outline-btn" href="https://field-reservations.arlingtonva.us/">County Schedule</a>
+      </div>
+    </div>
+
+    <h2 class="sec">Field Policy</h2>
+    <div class="box">
+      <p class="body" style="margin:0">Casual drop-in play only. Organized games, practices, and events need a county permit. Posts on this page are from players, not the county, and marking a time here is not a permit. <a href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">County rules</a></p>
+    </div>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-in">
+      <p class="price"><b class="free">Free drop-in</b></p>
+      <button class="book" id="calendarBtn" type="button">View Calendar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Calendar sheet -->
 <div class="scrim" id="scrim" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="grab" aria-hidden="true"></div>
-    <div class="thumb" id="sheetThumb"></div>
-    <h2 id="sheetTitle"></h2>
-    <p class="where" id="sheetWhere"></p>
-    <div class="free-line" id="sheetFreeLine"><b>Free drop-in</b><span>Casual play. No booking, no charge.</span></div>
-    <p class="body" id="sheetBody"></p>
-    <p class="fine" id="sheetFine"></p>
-    <div class="actions" id="sheetActions"></div>
-    <button class="close" id="sheetClose" type="button">Close</button>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Select a Date</h2>
+      <button class="close" id="sheetClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <p class="sub" id="sheetSub">See when this field is open, and when a permit is in use.</p>
+    <div class="segmented" aria-hidden="true">
+      <button type="button" id="segDate" aria-selected="true">Date</button>
+      <button type="button" id="segTime" aria-selected="false">Time</button>
+    </div>
+
+    <div id="dateStep">
+      <div class="month"><b>December 2026</b><span>&lsaquo; &rsaquo;</span></div>
+      <div class="cal" id="calGrid"></div>
+      <div class="legend">
+        <span><i class="l1"></i>Next 72 hours, likely open</span>
+        <span><i class="l2"></i>Permit in use</span>
+        <span><i class="l3"></i>Further out, could change</span>
+      </div>
+    </div>
+
+    <div id="timeStep" hidden>
+      <div class="slots" id="slotList"></div>
+      <form class="composer" id="composer" hidden>
+        <label for="postName">Your name</label>
+        <input id="postName" type="text" placeholder="First name is fine" maxlength="40" autocomplete="name">
+        <label for="postText">What are you doing?</label>
+        <textarea id="postText" maxlength="280" placeholder="Pickup run, all levels welcome. Bring a dark and a light shirt."></textarea>
+        <p class="hint"><span id="postHint">20 characters minimum.</span><span id="postCount">0 / 280</span></p>
+        <label for="postUrl">Group link, optional</label>
+        <input id="postUrl" type="url" placeholder="WhatsApp or Facebook group link" inputmode="url">
+        <p class="hint"><span>So people can join your group.</span><span id="urlHint"></span></p>
+        <button class="book" id="postButton" type="submit" disabled>Post</button>
+        <div class="posted" id="postedNote" hidden>Posted. It is on the calendar and in Who's playing. Remember, it is not a permit.</div>
+      </form>
+    </div>
   </div>
 </div>
 
 <script>
   var FREE_FIELDS = [
-    {name:"Thomas Jefferson Park, Lower Field", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
-     address:"3501 South 2nd Street, Arlington, VA 22204", tone:0},
-    {name:"Barcroft Park, Field #5", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
-     address:"4200 South Four Mile Run Drive, Arlington, VA 22206", tone:1},
-    {name:"Gunston Park Field", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
-     address:"1401 28th Street South, Arlington, VA 22206", tone:2},
-    {name:"Wakefield High School Stadium", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
-     address:"1325 S. Dinwiddie Street, Arlington, VA", tone:3},
-    {name:"Washington-Liberty, War Memorial Stadium", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
-     address:"1301 N. Stafford Street, Arlington, VA 22201", tone:4},
-    {name:"Greenbrier Park Stadium", where:"Arlington, VA", meta:"Soccer · Artificial Turf · Lights",
-     address:"2700 N. Greenbrier Street, Arlington, VA 22207", tone:5}
+    {name:"Thomas Jefferson Park - Lower Field - Turf", where:"Arlington, VA", address:"3501 South 2nd Street, Arlington, VA 22204", tone:0},
+    {name:"Barcroft Park - Field #5 - Turf", where:"Arlington, VA", address:"4200 South Four Mile Run Drive, Arlington, VA 22206", tone:1},
+    {name:"Gunston Park - Synthetic Field - Turf", where:"Arlington, VA", address:"1401 28th Street South, Arlington, VA 22206", tone:2},
+    {name:"Wakefield High School - Stadium - Turf", where:"Arlington, VA", address:"1325 S. Dinwiddie Street, Arlington, VA", tone:3},
+    {name:"Washington-Liberty - War Memorial Stadium - Turf", where:"Arlington, VA", address:"1301 N. Stafford Street, Arlington, VA 22201", tone:4},
+    {name:"Greenbrier Park - Stadium - Turf", where:"Arlington, VA", address:"2700 N. Greenbrier Street, Arlington, VA 22207", tone:5}
   ];
-
   var BOOKABLE = [
-    {name:"11v11 · Toca Juniors Soccer Complex · Natural Grass", where:"Ijamsville, MD",
-     meta:"Soccer · Natural Grass · 11v11", price:"$110",
+    {name:"11v11 - Toca Juniors Soccer Complex - Natural Grass", where:"Ijamsville, MD", price:"$110.00", size:"11v11", surface:"Natural Grass",
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/11/1773875996373-01d476e8.JPG"},
-    {name:"9v9 · Toca Juniors Soccer Complex · Natural Grass", where:"Ijamsville, MD",
-     meta:"Soccer · Natural Grass · 9v9", price:"$90",
+    {name:"9v9 - Toca Juniors Soccer Complex - Natural Grass", where:"Ijamsville, MD", price:"$90.00", size:"9v9", surface:"Natural Grass",
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/17/1779290866690-cdb87a3a.JPG"},
-    {name:"7v7a · Toca Juniors Soccer Complex · Natural Grass", where:"Ijamsville, MD",
-     meta:"Soccer · Natural Grass · 7v7", price:"$90",
+    {name:"7v7a - Toca Juniors Soccer Complex - Natural Grass", where:"Ijamsville, MD", price:"$90.00", size:"7v7", surface:"Natural Grass",
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/18/1781470872581-350adafa.jpg"},
-    {name:"5v5 · Soccer Plant · Indoor", where:"Columbia, MD",
-     meta:"Soccer · Artificial Turf · 5v5", price:"$150", badge:"Contact Only",
+    {name:"5v5 - Soccer Plant - Indoor", where:"Columbia, MD", price:"", size:"5v5", surface:"Turf", contact:true,
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/23/1781652983279-2752d514.webp"},
-    {name:"5v5a · Airpark Soccerplex", where:"Gaithersburg, MD",
-     meta:"Soccer · Artificial Turf · 5v5", price:"$160",
+    {name:"5v5a - Airpark Soccerplex - Turf", where:"Gaithersburg, MD", price:"$160.00", size:"5v5", surface:"Turf",
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/24/1787258625761-42f9f50c.jpg"},
-    {name:"5v5b · Airpark Soccerplex", where:"Gaithersburg, MD",
-     meta:"Soccer · Artificial Turf · 5v5", price:"$160",
+    {name:"5v5b - Airpark Soccerplex - Turf", where:"Gaithersburg, MD", price:"$160.00", size:"5v5", surface:"Turf",
      img:"https://fielderusa-images.s3.us-east-1.amazonaws.com/listing/25/1787259010724-482cf873.jpg"}
   ];
+  var POSTS = [
+    {id:1, field:0, day:19, time:"10:00 AM to 12:00 PM", name:"Maya", going:14,
+     text:"Saturday pickup, 7v7 if numbers hold. All levels welcome. Bring a dark and a light shirt.",
+     linkLabel:"Join the WhatsApp group", link:"#"},
+    {id:2, field:0, day:20, time:"9:00 to 11:00 AM", name:"Priya", going:6,
+     text:"Small group training, then a short game at the end. Balls and cones provided.",
+     linkLabel:"", link:""},
+    {id:3, field:1, day:20, time:"4:00 to 6:00 PM", name:"Jordan", going:9,
+     text:"Sunday small sided run. New players welcome, say hi when you arrive.",
+     linkLabel:"Join the Facebook group", link:"#"}
+  ];
 
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function fieldArt(tone){
-    var greens = [["#2e9e5b","#278a4e"],["#35a866","#2b9457"],["#2a9455","#23804a"],
-                  ["#31a05e","#298c52"],["#2e9e5b","#257f47"],["#36ab6a","#2d9960"]][tone % 6];
-    var stripes = "";
-    for (var i = 0; i < 8; i++) {
-      stripes += '<rect x="' + (i * 50) + '" y="0" width="50" height="300" fill="' + greens[i % 2] + '"/>';
+    var greens=[["#2e9e5b","#278a4e"],["#35a866","#2b9457"],["#2a9455","#23804a"],["#31a05e","#298c52"],["#2e9e5b","#257f47"],["#36ab6a","#2d9960"]][tone%6];
+    var stripes="";
+    for(var i=0;i<8;i++) stripes+='<rect x="'+(i*50)+'" y="0" width="50" height="300" fill="'+greens[i%2]+'"/>';
+    return '<svg class="field" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+stripes
+      +'<g fill="none" stroke="rgba(255,255,255,.9)" stroke-width="4"><rect x="26" y="24" width="348" height="252" rx="4"/>'
+      +'<path d="M200 24v252"/><circle cx="200" cy="150" r="42"/><path d="M26 96h58v108H26"/><path d="M374 96h-58v108h58"/></g>'
+      +'<circle cx="200" cy="150" r="5" fill="#fff"/></svg>';
+  }
+  function tags(surface,size){
+    return '<div class="tags"><span class="tag">Soccer</span><span class="tag">'+surface+'</span><span class="tag">'+size+'</span></div>';
+  }
+
+  var mode="free";
+  function renderGrid(){
+    var grid=document.getElementById("grid");
+    if(mode==="free"){
+      document.getElementById("countLabel").textContent=FREE_FIELDS.length+" fields";
+      grid.innerHTML=FREE_FIELDS.map(function(f,i){
+        return '<button class="card" type="button" data-free="'+i+'">'
+          +'<span class="photo" style="display:block"><span class="badge">Free drop-in</span><span class="heart">&#9825;</span>'
+          +fieldArt(f.tone)+'<span class="dots"><i></i><i></i><i></i></span></span>'
+          +'<h2>'+esc(f.name)+'</h2><p class="where">'+esc(f.where)+'</p>'
+          +tags("Turf","11v11")+'<hr class="rule">'
+          +'<span class="price-row"><span class="price"><b class="free">Free drop-in</b></span>'
+          +'<span class="book outline">View Calendar</span></span></button>';
+      }).join("");
+    } else {
+      document.getElementById("countLabel").textContent=BOOKABLE.length+" fields";
+      grid.innerHTML=BOOKABLE.map(function(f){
+        return '<button class="card" type="button" data-bookable="1">'
+          +'<span class="photo" style="display:block">'
+          +(f.contact?'<span class="badge amber">Contact Only</span>':'')
+          +'<span class="heart">&#9825;</span><img src="'+f.img+'" alt="" loading="lazy">'
+          +'<span class="dots"><i></i><i></i><i></i></span></span>'
+          +'<h2>'+esc(f.name)+'</h2><p class="where">'+esc(f.where)+'</p>'
+          +tags(f.surface,f.size)+'<hr class="rule">'
+          +'<span class="price-row"><span class="price">'
+          +(f.contact?'<span>Contact for pricing</span>':'<b>'+f.price+'</b> <span>/ hour</span>')
+          +'</span><span class="book'+(f.contact?' outline':'')+'">'+(f.contact?'Contact':'Book')+'</span></span></button>';
+      }).join("");
     }
-    return '<svg class="field" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-      + stripes
-      + '<g fill="none" stroke="rgba(255,255,255,.9)" stroke-width="4">'
-      + '<rect x="26" y="24" width="348" height="252" rx="4"/>'
-      + '<path d="M200 24v252"/><circle cx="200" cy="150" r="42"/>'
-      + '<path d="M26 96h58v108H26"/><path d="M374 96h-58v108h58"/>'
-      + '</g><circle cx="200" cy="150" r="5" fill="#fff"/></svg>';
   }
+  renderGrid();
 
-  var freeGrid = document.getElementById("freeGrid");
-  var bookableGrid = document.getElementById("bookableGrid");
-
-  function renderFree(list){
-    freeGrid.innerHTML = list.map(function(f, i){
-      return '<button class="card" type="button" data-free="' + FREE_FIELDS.indexOf(f) + '">'
-        + '<span class="thumb" style="display:block"><span class="badge">Free drop-in</span>' + fieldArt(f.tone) + '</span>'
-        + '<h3>' + f.name + '</h3>'
-        + '<p class="where">' + f.where + '</p>'
-        + '<p class="meta">' + f.meta + '</p>'
-        + '<p class="price"><b class="free-word">Free drop-in</b></p>'
-        + '<p class="status">Open to the public when no permit is in use</p>'
-        + '</button>';
-    }).join("");
-    document.getElementById("freeEmpty").hidden = list.length > 0;
-    document.getElementById("freeCount").textContent =
-      list.length + (list.length === 1 ? " public field" : " public fields") + " near Arlington, VA";
+  var tabFree=document.getElementById("tabFree"), tabBookable=document.getElementById("tabBookable");
+  function setMode(next){
+    mode=next;
+    tabFree.setAttribute("aria-selected",mode==="free"?"true":"false");
+    tabBookable.setAttribute("aria-selected",mode==="bookable"?"true":"false");
+    renderGrid();
   }
-
-  function renderBookable(){
-    bookableGrid.innerHTML = BOOKABLE.map(function(f){
-      return '<button class="card" type="button" data-bookable="' + f.name + '">'
-        + '<span class="thumb" style="display:block">'
-        + (f.badge ? '<span class="badge quiet">' + f.badge + '</span>' : '')
-        + '<img src="' + f.img + '" alt="" loading="lazy"></span>'
-        + '<h3>' + f.name + '</h3>'
-        + '<p class="where">' + f.where + '</p>'
-        + '<p class="meta">' + f.meta + '</p>'
-        + '<p class="price"><b>' + f.price + '</b> <span>/ hr</span></p>'
-        + '</button>';
-    }).join("");
-  }
-
-  renderFree(FREE_FIELDS);
-  renderBookable();
-
-  /* tabs */
-  var tabFree = document.getElementById("tab-free");
-  var tabBookable = document.getElementById("tab-bookable");
-  var panelFree = document.getElementById("panel-free");
-  var panelBookable = document.getElementById("panel-bookable");
-
-  function selectTab(which){
-    document.getElementById("panel-listing").hidden = true;
-    var free = which === "free";
-    tabFree.setAttribute("aria-selected", free ? "true" : "false");
-    tabBookable.setAttribute("aria-selected", free ? "false" : "true");
-    panelFree.hidden = !free;
-    panelBookable.hidden = free;
-  }
-  tabFree.addEventListener("click", function(){ selectTab("free"); });
-  tabBookable.addEventListener("click", function(){ selectTab("bookable"); });
-
-  /* search filters the free list by name or place */
-  document.getElementById("searchForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var q = document.getElementById("searchInput").value.trim().toLowerCase();
-    if (!q || q.indexOf("arlington") !== -1) { renderFree(FREE_FIELDS); return; }
-    renderFree(FREE_FIELDS.filter(function(f){
-      return (f.name + " " + f.where).toLowerCase().indexOf(q) !== -1;
-    }));
+  tabFree.addEventListener("click",function(){setMode("free");});
+  tabBookable.addEventListener("click",function(){setMode("bookable");});
+  document.getElementById("searchForm").addEventListener("submit",function(e){e.preventDefault();});
+  document.getElementById("grid").addEventListener("click",function(e){
+    var card=e.target.closest("[data-free]");
+    if(card) openListing(Number(card.getAttribute("data-free")));
+    else if(e.target.closest("[data-bookable]")) window.location.href="https://fielderusa.com";
   });
 
-  /* community calendar and feed */
-  var DAYS = [
-    {label:"Fri", date:"Dec 18"}, {label:"Sat", date:"Dec 19"}, {label:"Sun", date:"Dec 20"},
-    {label:"Mon", date:"Dec 21"}, {label:"Tue", date:"Dec 22"}, {label:"Wed", date:"Dec 23"},
-    {label:"Thu", date:"Dec 24"}, {label:"Fri", date:"Dec 25"}, {label:"Sat", date:"Dec 26"},
-    {label:"Sun", date:"Dec 27"}, {label:"Mon", date:"Dec 28"}, {label:"Tue", date:"Dec 29"},
-    {label:"Wed", date:"Dec 30"}, {label:"Thu", date:"Dec 31"}
-  ];
-  /* Next 72 hours render solid. Beyond that, faded: permits can still be entered. */
-  var CONFIDENCE_DAYS = 3;
-  var SLOT_TEMPLATES = [
-    [{time:"3:00 to 5:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported. No permit seen."},
-     {time:"5:00 to 7:00 PM", kind:"open", what:"Open for drop-in", note:"Lights on. Community reported."},
-     {time:"7:00 to 9:00 PM", kind:"permit", what:"County permit in use", note:"Permit holders have priority."}],
-    [{time:"8:00 to 10:00 AM", kind:"open", what:"Open for drop-in", note:"Community reported. Usually quiet early."},
-     {time:"10:00 AM to 12:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
-     {time:"12:00 to 2:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
-     {time:"2:00 to 4:00 PM", kind:"permit", what:"County permit in use", note:"Permit holders have priority."},
-     {time:"4:00 to 6:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."}],
-    [{time:"9:00 to 11:00 AM", kind:"open", what:"Open for drop-in", note:"Community reported."},
-     {time:"11:00 AM to 1:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
-     {time:"4:00 to 6:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
-     {time:"6:00 to 8:00 PM", kind:"permit", what:"County permit in use", note:"Permit holders have priority."}]
-  ];
-  function slotsFor(dayIndex){
-    return SLOT_TEMPLATES[dayIndex % SLOT_TEMPLATES.length];
-  }
-
-  var POSTS = [
-    {id:1, field:0, day:1, time:"10:00 AM to 12:00 PM", name:"Maya", going:14,
-     text:"Saturday pickup, 7v7 if numbers hold. All levels welcome. Bring a dark and a light shirt, we will split teams there.",
-     linkLabel:"Join the WhatsApp group", link:"#"},
-    {id:2, field:0, day:2, time:"9:00 to 11:00 AM", name:"Priya", going:6,
-     text:"Small group training and finishing work, then a short game at the end. Cones and balls provided, just bring water.",
-     linkLabel:"", link:""},
-    {id:3, field:1, day:2, time:"4:00 to 6:00 PM", name:"Jordan", going:9,
-     text:"Sunday small sided run at Barcroft. We usually get two games going. New players welcome, say hi when you arrive.",
-     linkLabel:"Join the Facebook group", link:"#"},
-    {id:4, field:2, day:0, time:"5:00 to 7:00 PM", name:"Sam", going:8,
-     text:"After work run under the lights at Gunston. Casual pace, rotating subs, nobody sits for long. See you there.",
-     linkLabel:"Join the pickup group", link:"#"}
-  ];
-
-  var currentField = 0, currentDay = 1, selectedSlot = null;
-
-  function esc(t){
-    return String(t).replace(/[&<>"']/g, function(c){
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-    });
-  }
-  function initials(name){
-    return name.trim().split(/\s+/).map(function(w){ return w[0]; }).slice(0,2).join("").toUpperCase() || "?";
-  }
-
-  function renderHappening(){
-    document.getElementById("happeningRow").innerHTML = POSTS.map(function(post){
-      var f = FREE_FIELDS[post.field];
-      return '<button class="happen" type="button" data-happen="' + post.id + '">'
-        + '<p class="when">' + DAYS[post.day].label + ' ' + DAYS[post.day].date + ' · ' + post.time + '</p>'
-        + '<p class="what">' + esc(f.name) + '</p>'
-        + '<p class="who">' + esc(post.name) + ' and ' + post.going + ' going · Free drop-in</p>'
-        + '</button>';
+  /* Listing */
+  var currentField=0;
+  function openListing(i){
+    currentField=i;
+    var f=FREE_FIELDS[i];
+    document.getElementById("listingPhoto").innerHTML=
+      '<span class="badge">Free drop-in</span>'+fieldArt(f.tone)
+      +'<button class="view-photos" type="button">View photos</button>';
+    document.getElementById("listingTitle").textContent=f.name;
+    document.getElementById("listingWhere").textContent=f.where;
+    document.getElementById("listingAddress").textContent=f.address;
+    var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    document.getElementById("schedRows").innerHTML=days.map(function(d){
+      var today=d==="Friday";
+      return '<div class="sched-row'+(today?' today-row':'')+'"><span>'+d+(today?' (today)':'')+'</span>'
+        +'<span class="free">Free drop-in</span></div>';
     }).join("");
+    renderFeed();
+    document.getElementById("exploreView").hidden=true;
+    document.getElementById("listingView").hidden=false;
+    window.scrollTo(0,0);
   }
-
-  function renderDays(){
-    document.getElementById("dayRow").innerHTML = DAYS.map(function(d, i){
-      return '<button class="day' + (i >= CONFIDENCE_DAYS ? " future-day" : "") + '" type="button" role="tab" data-day="' + i + '" aria-selected="'
-        + (i === currentDay ? "true" : "false") + '"><small>' + d.label + '</small><b>'
-        + d.date.replace("Dec ", "") + '</b></button>';
-    }).join("");
-  }
-
-  function renderSlots(){
-    var html = slotsFor(currentDay).map(function(slot, i){
-      var posts = POSTS.filter(function(post){
-        return post.field === currentField && post.day === currentDay && post.time === slot.time;
-      });
-      var kind = slot.kind, what = slot.what, note = slot.note, tag = "";
-      if (posts.length) {
-        kind = "community";
-        var going = posts.reduce(function(n, post){ return n + post.going; }, 0);
-        what = posts.map(function(post){ return post.name + "'s group"; }).join(" + ");
-        note = going + " going so far. " + posts.length
-          + (posts.length === 1 ? " group has" : " groups have")
-          + " marked this time. Others can still drop in.";
-        tag = "Pickup";
-      } else if (kind === "open" && currentDay >= CONFIDENCE_DAYS) {
-        tag = "Maybe open";
-        what = "No permit entered yet";
-        note = "Beyond 72 hours. This could change when permits go in.";
-      } else if (kind === "open") {
-        tag = "Likely open";
-      } else {
-        tag = "Permit";
-      }
-      var selected = selectedSlot && selectedSlot.day === currentDay && selectedSlot.time === slot.time;
-      var disabled = kind === "permit" ? " disabled" : "";
-      return '<button class="slot ' + kind + (currentDay >= CONFIDENCE_DAYS ? " future-slot" : "") + (selected ? " selected" : "") + '" type="button" data-slot="' + i + '"' + disabled + '>'
-        + '<span class="time">' + slot.time.replace(" to ", "<small>to ") + '</small></span>'
-        + '<span class="what"><b>' + esc(what) + '</b><span>' + esc(note) + '</span></span>'
-        + '<span class="tag">' + tag + '</span></button>';
-    }).join("");
-    document.getElementById("slotList").innerHTML = html;
-  }
+  document.getElementById("backBtn").addEventListener("click",function(){
+    document.getElementById("listingView").hidden=true;
+    document.getElementById("exploreView").hidden=false;
+    window.scrollTo(0,0);
+  });
 
   function renderFeed(){
-    var posts = POSTS.filter(function(post){ return post.field === currentField; });
-    var list = document.getElementById("feedList");
-    if (!posts.length) {
-      list.innerHTML = '<p class="sec-sub">No posts here yet. Mark an open slot above and be the first.</p>';
+    var posts=POSTS.filter(function(p){return p.field===currentField;});
+    var box=document.getElementById("feedBox");
+    if(!posts.length){
+      box.innerHTML='<p class="body" style="margin:0">No posts yet. Open the calendar and mark a time.</p>';
       return;
     }
-    list.innerHTML = posts.map(function(post){
+    box.innerHTML=posts.map(function(p){
       return '<article class="post"><div class="post-head">'
-        + '<span class="avatar" aria-hidden="true">' + esc(initials(post.name)) + '</span>'
-        + '<span><b>' + esc(post.name) + '</b><span>'
-        + DAYS[post.day].label + ' ' + DAYS[post.day].date + ' · ' + post.time + ' · Free drop-in</span></span></div>'
-        + '<p>' + esc(post.text) + '</p>'
-        + '<div class="row">'
-        + '<button class="chip" type="button" data-going="' + post.id + '" aria-pressed="false">I am going · ' + post.going + '</button>'
-        + (post.link ? '<a class="chip link" href="' + esc(post.link) + '"'
-            + (post.link === "#" ? '' : ' target="_blank" rel="noopener"') + '>'
-            + esc(post.linkLabel || "Join the group") + '</a>' : '')
-        + '</div></article>';
+        +'<span class="avatar" aria-hidden="true">'+esc(p.name[0].toUpperCase())+'</span>'
+        +'<span><b>'+esc(p.name)+'</b><span>Dec '+p.day+' &middot; '+p.time+'</span></span></div>'
+        +'<p>'+esc(p.text)+'</p><div class="row">'
+        +'<button class="pill-btn" type="button" data-going="'+p.id+'" aria-pressed="false">I am going &middot; '+p.going+'</button>'
+        +(p.link?'<a class="pill-btn link" href="'+esc(p.link)+'"'+(p.link==="#"?'':' target="_blank" rel="noopener"')+'>'+esc(p.linkLabel||"Join the group")+'</a>':'')
+        +'</div></article>';
     }).join("");
   }
+  document.getElementById("feedBox").addEventListener("click",function(e){
+    var b=e.target.closest("[data-going]");
+    if(!b) return;
+    var post=POSTS.filter(function(p){return p.id===Number(b.getAttribute("data-going"));})[0];
+    if(!post) return;
+    var on=b.getAttribute("aria-pressed")==="true";
+    post.going+=on?-1:1;
+    renderFeed();
+    var again=document.querySelector('[data-going="'+post.id+'"]');
+    if(again) again.setAttribute("aria-pressed",on?"false":"true");
+  });
 
-  function openListing(index){
-    currentField = index;
-    selectedSlot = null;
-    var f = FREE_FIELDS[index];
-    document.getElementById("listingTitle").textContent = f.name;
-    document.getElementById("listingWhere").textContent = f.address + " · " + f.meta;
-    document.getElementById("listingFine").textContent =
-      "Public information listing only. This field is not bookable on Fielder, and this listing does not imply a partnership with Arlington County or Arlington Public Schools. Organized games, practices, and special events require an Arlington County permit. Permit holders have priority. Check the county field schedule and contact DPR Facilities Scheduling for current rules.";
-    document.getElementById("markingLine").textContent = "Pick an open slot above, then post what is happening.";
-    panelFree.hidden = true;
-    panelBookable.hidden = true;
-    document.getElementById("panel-listing").hidden = false;
-    renderDays(); renderSlots(); renderFeed(); validatePost();
-    document.querySelector(".app").scrollIntoView({behavior:"smooth", block:"start"});
+  /* Calendar sheet */
+  var scrim=document.getElementById("scrim");
+  var selectedDay=19, selectedSlot=null;
+  var TODAY=18;
+  function slotsFor(day){
+    var base=[
+      {time:"9:00 to 11:00 AM",kind:"open"},
+      {time:"11:00 AM to 1:00 PM",kind:"open"},
+      {time:"2:00 to 4:00 PM",kind:"permit"},
+      {time:"4:00 to 6:00 PM",kind:"open"}
+    ];
+    if(day%2===1) base[0]={time:"10:00 AM to 12:00 PM",kind:"open"};
+    return base;
   }
+  function renderCal(){
+    var html=["Su","Mo","Tu","We","Th","Fr","Sa"].map(function(d){return '<span class="dow">'+d+'</span>';}).join("");
+    html+='<span></span><span></span>';
+    for(var d=1;d<=31;d++){
+      var cls=d<TODAY?"past":(d<=TODAY+2?"likely":"future");
+      var sub=d<TODAY?"":(d<=TODAY+2?"Open":"");
+      if(d===selectedDay) cls+=" selected";
+      html+='<button type="button" class="'+cls+'" data-day="'+d+'"'+(d<TODAY?' disabled':'')+'>'+d
+        +(sub?'<small>'+sub+'</small>':'<small>&nbsp;</small>')+'</button>';
+    }
+    document.getElementById("calGrid").innerHTML=html;
+  }
+  function renderSlots(){
+    var future=selectedDay>TODAY+2;
+    document.getElementById("slotList").innerHTML=slotsFor(selectedDay).map(function(slot,i){
+      var posts=POSTS.filter(function(p){return p.field===currentField&&p.day===selectedDay&&p.time===slot.time;});
+      var kind=slot.kind, label, note, tag;
+      if(posts.length){
+        kind="pickup";
+        label=posts.map(function(p){return p.name+"'s group";}).join(" + ");
+        note=posts.reduce(function(n,p){return n+p.going;},0)+" going. Others can still drop in.";
+        tag="Pickup";
+      } else if(kind==="permit"){
+        label="Permit in use"; note="Permit holders have priority."; tag="Permit";
+      } else if(future){
+        label="No permit entered yet"; note="Beyond 72 hours. Could change."; tag="Maybe open";
+      } else {
+        label="Open for drop-in"; note="No permit in the next 72 hours."; tag="Open";
+      }
+      var selected=selectedSlot&&selectedSlot.day===selectedDay&&selectedSlot.time===slot.time;
+      return '<button type="button" class="slot '+kind+(future?' future':'')+(selected?' selected':'')+'" data-slot="'+i+'"'
+        +(kind==="permit"?' disabled':'')+'><span><b>'+slot.time+'</b><span>'+esc(label)+'. '+esc(note)+'</span></span>'
+        +'<span class="tag">'+tag+'</span></button>';
+    }).join("");
+  }
+  function showStep(step){
+    document.getElementById("dateStep").hidden=step!=="date";
+    document.getElementById("timeStep").hidden=step!=="time";
+    document.getElementById("segDate").setAttribute("aria-selected",step==="date"?"true":"false");
+    document.getElementById("segTime").setAttribute("aria-selected",step==="time"?"true":"false");
+    document.getElementById("sheetTitle").textContent=step==="date"?"Select a Date":"Select a Time";
+    document.getElementById("sheetSub").textContent=step==="date"
+      ?"See when this field is open, and when a permit is in use."
+      :"Dec "+selectedDay+". Tap an open time to post what you are doing.";
+  }
+  document.getElementById("calendarBtn").addEventListener("click",function(){
+    selectedSlot=null;
+    document.getElementById("composer").hidden=true;
+    document.getElementById("postedNote").hidden=true;
+    renderCal(); showStep("date");
+    scrim.hidden=false;
+    document.body.style.overflow="hidden";
+  });
+  function closeSheet(){scrim.hidden=true;document.body.style.overflow="";}
+  document.getElementById("sheetClose").addEventListener("click",closeSheet);
+  scrim.addEventListener("click",function(e){if(e.target===scrim)closeSheet();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!scrim.hidden)closeSheet();});
+  document.getElementById("calGrid").addEventListener("click",function(e){
+    var b=e.target.closest("[data-day]");
+    if(!b||b.disabled) return;
+    selectedDay=Number(b.getAttribute("data-day"));
+    selectedSlot=null;
+    document.getElementById("composer").hidden=true;
+    renderCal(); renderSlots(); showStep("time");
+  });
+  document.getElementById("slotList").addEventListener("click",function(e){
+    var b=e.target.closest("[data-slot]");
+    if(!b||b.disabled) return;
+    var slot=slotsFor(selectedDay)[Number(b.getAttribute("data-slot"))];
+    selectedSlot={day:selectedDay,time:slot.time};
+    renderSlots();
+    document.getElementById("composer").hidden=false;
+    document.getElementById("postedNote").hidden=true;
+    validatePost();
+    document.getElementById("postText").focus();
+  });
 
-  document.getElementById("listingBack").addEventListener("click", function(){
-    selectTab("free");
-    document.querySelector(".app").scrollIntoView({behavior:"smooth", block:"start"});
-  });
-  document.getElementById("dayRow").addEventListener("click", function(e){
-    var b = e.target.closest("[data-day]");
-    if (!b) return;
-    currentDay = Number(b.getAttribute("data-day"));
-    renderDays(); renderSlots();
-  });
-  document.getElementById("slotList").addEventListener("click", function(e){
-    var b = e.target.closest("[data-slot]");
-    if (!b || b.disabled) return;
-    var slot = slotsFor(currentDay)[Number(b.getAttribute("data-slot"))];
-    selectedSlot = {day: currentDay, time: slot.time};
-    document.getElementById("markingLine").innerHTML =
-      "Marking <b>" + DAYS[currentDay].label + " " + DAYS[currentDay].date + ", " + slot.time
-      + "</b> at " + esc(FREE_FIELDS[currentField].name) + ". This is a public post, not a permit.";
-    renderSlots(); validatePost();
-    document.getElementById("composer").scrollIntoView({behavior:"smooth", block:"center"});
-    document.getElementById("postText").focus({preventScroll:true});
-  });
-  document.getElementById("happeningRow").addEventListener("click", function(e){
-    var b = e.target.closest("[data-happen]");
-    if (!b) return;
-    var post = POSTS.filter(function(x){ return x.id === Number(b.getAttribute("data-happen")); })[0];
-    if (post) { currentDay = post.day; openListing(post.field); }
-  });
-  document.getElementById("feedList").addEventListener("click", function(e){
-    var b = e.target.closest("[data-going]");
-    if (!b) return;
-    var post = POSTS.filter(function(x){ return x.id === Number(b.getAttribute("data-going")); })[0];
-    if (!post) return;
-    var on = b.getAttribute("aria-pressed") === "true";
-    post.going += on ? -1 : 1;
-    renderFeed(); renderSlots(); renderHappening();
-    var again = document.querySelector('[data-going="' + post.id + '"]');
-    if (again) again.setAttribute("aria-pressed", on ? "false" : "true");
-  });
-
-  var postText = document.getElementById("postText");
-  var postUrl = document.getElementById("postUrl");
+  var postText=document.getElementById("postText"), postUrl=document.getElementById("postUrl");
   function validUrl(v){
-    if (!v) return true;
-    try { var u = new URL(v); return u.protocol === "http:" || u.protocol === "https:"; }
-    catch (err) { return false; }
+    if(!v) return true;
+    try{var u=new URL(v);return u.protocol==="http:"||u.protocol==="https:";}catch(err){return false;}
   }
   function validatePost(){
-    var len = postText.value.trim().length;
-    document.getElementById("postCount").textContent = postText.value.length + " / 280";
-    var hint = document.getElementById("postHint");
-    if (len === 0) { hint.textContent = "20 characters minimum, so people know what to expect."; hint.className = ""; }
-    else if (len < 20) { hint.textContent = (20 - len) + " more characters needed."; hint.className = "bad"; }
-    else { hint.textContent = "Good. People can see what is happening."; hint.className = ""; }
-    var urlOk = validUrl(postUrl.value.trim());
-    document.getElementById("urlHint").textContent = urlOk ? "" : "That link does not look right.";
-    document.getElementById("urlHint").className = urlOk ? "" : "bad";
-    document.getElementById("postButton").disabled = !(selectedSlot && len >= 20 && urlOk);
+    var len=postText.value.trim().length;
+    document.getElementById("postCount").textContent=postText.value.length+" / 280";
+    var hint=document.getElementById("postHint");
+    hint.textContent=len>=20?"Good.":(len===0?"20 characters minimum.":(20-len)+" more characters needed.");
+    hint.className=len>0&&len<20?"bad":"";
+    var ok=validUrl(postUrl.value.trim());
+    var uh=document.getElementById("urlHint");
+    uh.textContent=ok?"":"That link does not look right.";
+    uh.className=ok?"":"bad";
+    document.getElementById("postButton").disabled=!(selectedSlot&&len>=20&&ok);
   }
-  postText.addEventListener("input", validatePost);
-  postUrl.addEventListener("input", validatePost);
-
-  document.getElementById("composer").addEventListener("submit", function(e){
+  postText.addEventListener("input",validatePost);
+  postUrl.addEventListener("input",validatePost);
+  document.getElementById("composer").addEventListener("submit",function(e){
     e.preventDefault();
-    if (!selectedSlot || postText.value.trim().length < 20) return;
-    var url = postUrl.value.trim();
-    var label = "";
-    if (url) {
-      var host = new URL(url).hostname.replace(/^www\./, "");
-      label = host.indexOf("whatsapp") !== -1 ? "Join the WhatsApp group"
-        : host.indexOf("facebook") !== -1 ? "Join the Facebook group"
-        : "Join the group";
+    if(!selectedSlot||postText.value.trim().length<20) return;
+    var url=postUrl.value.trim(), label="";
+    if(url){
+      var host=new URL(url).hostname;
+      label=host.indexOf("whatsapp")!==-1?"Join the WhatsApp group"
+        :host.indexOf("facebook")!==-1?"Join the Facebook group":"Join the group";
     }
-    POSTS.unshift({
-      id: Date.now(), field: currentField, day: selectedSlot.day, time: selectedSlot.time,
-      name: document.getElementById("postName").value.trim() || "A player",
-      going: 1, text: postText.value.trim(), linkLabel: label, link: url
-    });
-    postText.value = ""; postUrl.value = "";
-    renderSlots(); renderFeed(); renderHappening(); validatePost();
-    document.getElementById("markingLine").innerHTML =
-      "<b>Posted.</b> Your slot is on the community calendar and in the feed below. Remember, it is not a permit.";
-    document.getElementById("feedList").scrollIntoView({behavior:"smooth", block:"start"});
-  });
-
-  renderHappening();
-
-  /* detail sheet */
-  var scrim = document.getElementById("scrim");
-  var lastFocus = null;
-
-  function openSheet(html){
-    lastFocus = document.activeElement;
-    document.getElementById("sheetThumb").innerHTML = html.thumb;
-    document.getElementById("sheetTitle").textContent = html.title;
-    document.getElementById("sheetWhere").textContent = html.where;
-    document.getElementById("sheetFreeLine").hidden = !html.free;
-    document.getElementById("sheetBody").textContent = html.body;
-    document.getElementById("sheetFine").textContent = html.fine;
-    document.getElementById("sheetActions").innerHTML = html.actions;
-    scrim.hidden = false;
-    document.body.style.overflow = "hidden";
-    document.getElementById("sheetClose").focus();
-  }
-  function closeSheet(){
-    scrim.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-  document.getElementById("sheetClose").addEventListener("click", closeSheet);
-  scrim.addEventListener("click", function(e){ if (e.target === scrim) closeSheet(); });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !scrim.hidden) closeSheet();
-  });
-
-  freeGrid.addEventListener("click", function(e){
-    var card = e.target.closest("[data-free]");
-    if (!card) return;
-    openListing(Number(card.getAttribute("data-free")));
-  });
-
-  bookableGrid.addEventListener("click", function(e){
-    var card = e.target.closest("[data-bookable]");
-    if (!card) return;
-    var name = card.getAttribute("data-bookable");
-    var f = BOOKABLE.filter(function(b){ return b.name === name; })[0];
-    openSheet({
-      thumb: '<img src="' + f.img + '" alt="">',
-      title: f.name,
-      where: f.where + " · " + f.meta,
-      free: false,
-      body: f.price + " per hour. Pick a time on Fielder, send a request, and the facility approves before your card is charged.",
-      fine: "Live listing. Booking finishes on the real Fielder site.",
-      actions: '<a class="btn solid" href="https://fielderusa.com">Book on fielderusa.com</a>'
-    });
+    POSTS.unshift({id:Date.now(),field:currentField,day:selectedSlot.day,time:selectedSlot.time,
+      name:document.getElementById("postName").value.trim()||"A player",going:1,
+      text:postText.value.trim(),linkLabel:label,link:url});
+    postText.value=""; postUrl.value="";
+    renderSlots(); renderFeed(); validatePost();
+    document.getElementById("postedNote").hidden=false;
   });
 </script>
 </body>
