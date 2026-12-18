@@ -123,6 +123,9 @@
   .rules li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #eef1ef}
   .rules li:last-child{border-bottom:0}
   .rules li:before{content:"";position:absolute;left:2px;top:18px;width:8px;height:8px;border-radius:50%;background:#149a6b}
+  ol.rules{counter-reset:step}
+  ol.rules li{counter-increment:step;padding-left:44px}
+  ol.rules li:before{content:counter(step);left:0;top:8px;width:28px;height:28px;color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
   .rules a{color:#0d7a52;font-weight:700}
   .mini-cal{display:grid;grid-template-columns:34px repeat(8,1fr);gap:6px;align-items:start}
   .mini-cal .times{position:relative;height:210px;margin-top:44px}
@@ -327,14 +330,13 @@
     </div>
 
     <h2 class="sec">How this works</h2>
-    <ul class="rules">
-      <li>Anything open in the next few days with no permit is <b>free for drop-in play</b>, per <a href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">county rules</a>.</li>
-      <li>Small casual groups only, 10 people or less. School fields are open after school hours.</li>
-      <li>Structured games, practices, and events need a county permit.</li>
-      <li>Gold times are <b>county community hours</b>. The county reserved them for free drop-in play.</li>
+    <ol class="rules">
+      <li>Check the calendar. Open time in the next few days with no permit is <b>free for drop-in play</b>, per <a href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields" target="_blank" rel="noopener">county rules</a>. Gold times are <b>county community hours</b>, reserved by the county for free drop-in.</li>
+      <li>Small casual groups only, 10 people or less. School fields open after school hours. Structured games, practices, and events need a county permit.</li>
+      <li>Post your slot. Tag it <b>Open to players</b> if strangers can join, or <b>Just sharing</b> if you are only letting people know.</li>
       <li>Permit in use? Permit holders have priority.</li>
-      <li>Posting here is not a permit. It just tells other players you are coming.</li>
-    </ul>
+      <li>Posting here is not a permit and does not claim the field. It just tells other players you are coming.</li>
+    </ol>
     <p class="body" style="margin-top:16px"><a id="countyCalLink" href="https://field-reservations.arlingtonva.us/">View this field on the county calendar</a></p>
 
     <div class="box" style="margin-top:36px">
