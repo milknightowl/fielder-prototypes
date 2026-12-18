@@ -112,6 +112,26 @@
   .sched-row.today-row{background:#f2f4f3;color:#14201a;font-weight:700}
   .sched-row .free{color:#0d7a52;font-weight:700}
 
+
+  .mini-cal{display:grid;grid-template-columns:34px repeat(8,1fr);gap:6px;align-items:start}
+  .mini-cal .times{position:relative;height:210px;margin-top:44px}
+  .mini-cal .times span{position:absolute;right:2px;transform:translateY(-50%);font-size:10px;color:#98a2b3;font-weight:600}
+  .mini-day{border:0;background:none;padding:0;text-align:center}
+  .mini-day small{display:block;font-size:11px;color:#98a2b3;font-weight:700}
+  .mini-day b{display:block;font-size:15px;margin:1px 0 8px}
+  .mini-day.today b{color:#0d7a52}
+  .mini-day.today small{color:#0d7a52}
+  .mini-day.past{opacity:.45}
+  .day-bar{position:relative;height:210px;border-radius:9px;background:#e6f5ee;overflow:hidden}
+  .mini-day.future .day-bar{background:#f0f5f1}
+  .day-bar i{position:absolute;left:0;right:0;display:block}
+  .day-bar .permit{background:repeating-linear-gradient(45deg,#dfe5e1 0 5px,#cfd8d2 5px 10px)}
+  .day-bar .pickup{background:#149a6b}
+  .mini-legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:#667085;font-size:13px;margin-top:16px}
+  .mini-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+  .mini-legend .l-open{background:#e6f5ee;border:1px solid #bfe3d2}
+  .mini-legend .l-permit{background:#cfd8d2}
+  .mini-legend .l-pickup{background:#149a6b}
   .post{padding:16px 0;border-bottom:1px solid #eef1ef}
   .post:last-child{border-bottom:0;padding-bottom:2px}
   .post-head{display:flex;gap:11px;align-items:center;margin-bottom:8px}
@@ -277,8 +297,13 @@
     <p class="body">Arlington permits go in more than 72 hours ahead, so open time in the next 72 hours is likely to stay open. See the <a href="https://field-reservations.arlingtonva.us/">county field schedule</a>.</p>
 
     <div class="box" style="margin-top:36px">
-      <div class="box-head"><b>Weekly Schedule</b><span class="open-dot"><i></i>Open</span></div>
-      <div id="schedRows"></div>
+      <div class="box-head"><b>Calendar</b><span class="open-dot"><i></i>Open today</span></div>
+      <div class="mini-cal" id="miniCal"></div>
+      <div class="mini-legend">
+        <span><i class="l-open"></i>Open</span>
+        <span><i class="l-permit"></i>Permit in use</span>
+        <span><i class="l-pickup"></i>Pickup posted</span>
+      </div>
     </div>
 
     <h2 class="sec">Who's playing</h2>
@@ -473,12 +498,7 @@
     document.getElementById("listingTitle").textContent=f.name;
     document.getElementById("listingWhere").textContent=f.where;
     document.getElementById("listingAddress").textContent=f.address;
-    var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    document.getElementById("schedRows").innerHTML=days.map(function(d){
-      var today=d==="Friday";
-      return '<div class="sched-row'+(today?' today-row':'')+'"><span>'+d+(today?' (today)':'')+'</span>'
-        +'<span class="free">Free drop-in</span></div>';
-    }).join("");
+    renderMiniCal();
     renderFeed();
     document.getElementById("exploreView").hidden=true;
     document.getElementById("listingView").hidden=false;
@@ -578,6 +598,44 @@
       ?"See when this field is open, and when a permit is in use."
       :"Dec "+selectedDay+". Tap an open time to post what you are doing.";
   }
+
+  /* Mini calendar: yesterday, today, next six days. 7 AM to 10 PM. */
+  var PERMITS={17:[[16,20]],18:[[14,16],[18,20]],19:[[12,14]],20:[[15,18]],21:[[17,20]],22:[[16,19]],23:[[14,17]],24:[[10,12]]};
+  function hourTop(h){return ((h-7)/15*100)+"%";}
+  function hourHeight(a,b){return ((b-a)/15*100)+"%";}
+  function renderMiniCal(){
+    var names={17:"Thu",18:"Fri",19:"Sat",20:"Sun",21:"Mon",22:"Tue",23:"Wed",24:"Thu"};
+    var times=[7,10,13,16,19,22].map(function(h){
+      var label=h===7?"7a":h===10?"10a":h===13?"1p":h===16?"4p":h===19?"7p":"10p";
+      return '<span style="top:'+hourTop(h)+'">'+label+'</span>';
+    }).join("");
+    var html='<div class="times" aria-hidden="true">'+times+'</div>';
+    for(var d=17;d<=24;d++){
+      var cls=d<18?"past":d===18?"today":d>20?"future":"";
+      var blocks=(PERMITS[d]||[]).map(function(r){
+        return '<i class="permit" style="top:'+hourTop(r[0])+';height:'+hourHeight(r[0],r[1])+'"></i>';
+      }).join("");
+      POSTS.filter(function(p){return p.field===currentField&&p.day===d;}).forEach(function(){
+        blocks+='<i class="pickup" style="top:'+hourTop(10)+';height:'+hourHeight(10,12)+'"></i>';
+      });
+      html+='<button type="button" class="mini-day '+cls+'" data-mini-day="'+d+'" aria-label="Dec '+d+'">'
+        +'<small>'+(d===18?"Today":names[d])+'</small><b>'+d+'</b>'
+        +'<span class="day-bar" style="display:block">'+blocks+'</span></button>';
+    }
+    document.getElementById("miniCal").innerHTML=html;
+  }
+  document.getElementById("miniCal").addEventListener("click",function(e){
+    var b=e.target.closest("[data-mini-day]");
+    if(!b) return;
+    selectedDay=Math.max(18,Number(b.getAttribute("data-mini-day")));
+    selectedSlot=null;
+    document.getElementById("composer").hidden=true;
+    document.getElementById("postedNote").hidden=true;
+    renderCal(); renderSlots();
+    scrim.hidden=false;
+    document.body.style.overflow="hidden";
+    showStep("time");
+  });
   document.getElementById("calendarBtn").addEventListener("click",function(){
     selectedSlot=null;
     document.getElementById("composer").hidden=true;
