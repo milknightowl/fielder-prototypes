@@ -133,6 +133,11 @@
   .day-bar i{position:absolute;left:0;right:0;display:block}
   .day-bar .permit{background:repeating-linear-gradient(45deg,#dfe5e1 0 5px,#cfd8d2 5px 10px)}
   .day-bar .pickup{background:#149a6b}
+
+  .zone-label{grid-column:3/6;background:#149a6b;color:#fff;border-radius:999px;font-size:11px;font-weight:800;text-align:center;padding:5px 4px;margin-bottom:8px;white-space:nowrap}
+  .mini-day.soon .day-bar{background:#c4ecd6;box-shadow:inset 0 0 0 1.5px #8fd3ae}
+  .mini-day.future .day-bar{background:#f2f5f3}
+  .zone-note{color:#0d5c3d;font-size:14px;font-weight:600;margin:14px 0 0}
   .mini-legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:#667085;font-size:13px;margin-top:16px}
   .mini-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
   .mini-legend .l-open{background:#e6f5ee;border:1px solid #bfe3d2}
@@ -311,6 +316,7 @@
     <div class="box" style="margin-top:36px">
       <div class="box-head"><b>Calendar</b><span class="open-dot"><i></i>Open today</span></div>
       <div class="mini-cal" id="miniCal"></div>
+      <p class="zone-note">Next 72 hours: open time is likely to stay open. Permits have to go in ahead of that.</p>
       <div class="mini-legend">
         <span><i class="l-open"></i>Open</span>
         <span><i class="l-permit"></i>Permit in use</span>
@@ -622,9 +628,10 @@
       var label=h===7?"7a":h===10?"10a":h===13?"1p":h===16?"4p":h===19?"7p":"10p";
       return '<span style="top:'+hourTop(h)+'">'+label+'</span>';
     }).join("");
-    var html='<div class="times" aria-hidden="true">'+times+'</div>';
+    var html='<span></span><span></span><span class="zone-label">Next 72 hours</span><span></span><span></span><span></span><span></span>'
+      +'<div class="times" aria-hidden="true">'+times+'</div>';
     for(var d=17;d<=24;d++){
-      var cls=d<18?"past":d===18?"today":d>20?"future":"";
+      var cls=d<18?"past":d<=20?"soon"+(d===18?" today":""):"future";
       var blocks=(PERMITS[d]||[]).map(function(r){
         return '<i class="permit" style="top:'+hourTop(r[0])+';height:'+hourHeight(r[0],r[1])+'"></i>';
       }).join("");
