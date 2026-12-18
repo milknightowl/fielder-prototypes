@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Free play on Explore · Fielder concept</title>
-<meta name="description" content="A Fielder Explore concept with a Free play tab for open public fields near you. Free means free. No $0 listings.">
-<meta property="og:title" content="Free play on Explore · Fielder concept">
+<title>Free drop-in on Explore · Fielder concept</title>
+<meta name="description" content="A Fielder Explore concept with a Free drop-in tab for open public fields near you. Free drop-in, not $0.">
+<meta property="og:title" content="Free drop-in on Explore · Fielder concept">
 <meta property="og:description" content="Public fields near you, in their own tab on Fielder Explore.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://milknightowl.github.io/fielder-prototypes/prototypes/free-play/">
 <meta property="og:image" content="https://milknightowl.github.io/fielder-prototypes/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free play on Explore · Fielder concept">
+<meta name="twitter:title" content="Free drop-in on Explore · Fielder concept">
 <meta name="twitter:image" content="https://milknightowl.github.io/fielder-prototypes/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,7 @@
   .tab[aria-selected="true"] .pill{background:#28a471}
   @media(max-width:560px){
     .tabs{width:100%}
-    .tab{flex:1;justify-content:center;padding:11px 8px;font-size:15px}
+    .tab{flex:1;justify-content:center;padding:11px 4px;font-size:14px;gap:6px}
   }
 
   .tab-note{
@@ -180,6 +180,104 @@
     font-size:15px;font-weight:500;padding:10px 18px;min-height:44px;
   }
 
+  /* happening strip + community feed */
+  .happening{padding:4px 28px 0}
+  .happening h3{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0a7a42;margin:18px 0 12px}
+  .happening-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .happening-row::-webkit-scrollbar{display:none}
+  .happen{
+    flex:0 0 270px;text-align:left;border:1.5px solid #e7e7e7;border-radius:18px;
+    background:#fff;padding:16px 18px;
+  }
+  .happen:hover{border-color:#0a7a42}
+  .happen .when{font-size:13px;font-weight:700;color:#0a7a42;margin:0 0 6px}
+  .happen .what{font-size:16px;font-weight:600;line-height:1.4;margin:0 0 4px}
+  .happen .who{font-size:14px;color:#666;margin:0}
+  @media(max-width:600px){.happening{padding:4px 20px 0}}
+
+  /* listing page: calendar first, no checkout */
+  .listing{padding:8px 28px 36px}
+  @media(max-width:600px){.listing{padding:8px 20px 30px}}
+  .back{border:0;background:none;color:#111;font-weight:600;font-size:15px;padding:12px 0;min-height:44px}
+  .listing h2{font-size:clamp(26px,4vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:6px 0 6px}
+  .listing .where{color:#666;font-size:16px;margin:0 0 18px}
+  .listing .free-line{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    background:#eef7f1;border-radius:16px;padding:16px 18px;margin:0 0 16px;
+  }
+  .listing .free-line b{color:#0a7a42;font-size:22px}
+  .listing .free-line span{color:#33523f;font-size:15px}
+  .not-permit{
+    border:1.5px solid #f0d9a8;background:#fff8ea;border-radius:16px;
+    padding:16px 18px;font-size:15px;line-height:1.6;color:#5c4a1f;margin:0 0 30px;
+  }
+  .not-permit b{color:#111}
+  .listing h3.sec{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:34px 0 6px}
+  .listing p.sec-sub{color:#666;font-size:15px;line-height:1.6;margin:0 0 18px;max-width:640px}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:16px}
+  .days::-webkit-scrollbar{display:none}
+  .day{
+    flex:none;border:1.5px solid #e3e3e3;background:#fff;border-radius:16px;
+    min-width:76px;min-height:64px;padding:10px 12px;text-align:center;color:#555;
+  }
+  .day small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .day b{font-size:19px;color:#111}
+  .day[aria-selected="true"]{background:#111;border-color:#111;color:#ccc}
+  .day[aria-selected="true"] b{color:#fff}
+  .slots{display:grid;gap:10px}
+  .slot{
+    display:flex;align-items:center;gap:16px;text-align:left;width:100%;
+    border:1.5px solid #e7e7e7;border-radius:18px;background:#fff;padding:16px 18px;
+  }
+  .slot .time{flex:none;width:118px;font-weight:700;font-size:15px;line-height:1.4}
+  .slot .time small{display:block;font-weight:500;color:#888;font-size:13px}
+  .slot .what{flex:1;min-width:0}
+  .slot .what b{display:block;font-size:16px;line-height:1.4}
+  .slot .what span{font-size:14px;color:#666;line-height:1.5}
+  .slot .tag{flex:none;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px}
+  .slot.open{border-style:dashed}
+  .slot.open:hover{border-color:#0a7a42}
+  .slot.open .tag{background:#eef7f1;color:#0a7a42}
+  .slot.community{background:#f4faf6;border-color:#cfe8d8}
+  .slot.community .tag{background:#0a7a42;color:#fff}
+  .slot.permit{background:#f7f7f7;color:#888}
+  .slot.permit .tag{background:#e7e7e7;color:#666}
+  .slot.selected{outline:3px solid #0a7a42;outline-offset:1px}
+  @media(max-width:600px){.slot{align-items:flex-start}.slot .time{width:92px}.slot .tag{display:none}}
+
+  .composer{border:1.5px solid #e3e3e3;border-radius:20px;padding:20px;margin-top:18px}
+  .composer .marking{font-size:15px;color:#555;margin:0 0 14px;line-height:1.55}
+  .composer .marking b{color:#0a7a42}
+  .composer label{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
+  .composer textarea,.composer input{
+    width:100%;border:1.5px solid #e3e3e3;border-radius:14px;font:inherit;font-size:16px;
+    padding:13px 15px;color:#111;background:#fff;margin-bottom:6px;
+  }
+  .composer textarea{min-height:96px;resize:vertical;line-height:1.55}
+  .composer .hint{display:flex;justify-content:space-between;gap:14px;font-size:13px;color:#888;margin:0 0 16px;line-height:1.5}
+  .composer .hint .bad{color:#b3261e;font-weight:600}
+  .composer .btn{width:100%}
+  .composer .btn[disabled]{background:#ccc;border-color:#ccc;cursor:not-allowed}
+
+  .feed{display:grid;gap:14px}
+  .post{border:1.5px solid #ececec;border-radius:20px;padding:18px 20px}
+  .post-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .avatar{
+    flex:none;width:42px;height:42px;border-radius:50%;background:#0a7a42;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+  }
+  .post-head b{display:block;font-size:16px;line-height:1.3}
+  .post-head span{font-size:14px;color:#777}
+  .post p{font-size:16px;line-height:1.65;color:#222;margin:0 0 14px}
+  .post .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .chip{
+    display:inline-flex;align-items:center;min-height:42px;border-radius:999px;
+    border:1.5px solid #111;background:#fff;color:#111;text-decoration:none;
+    font-size:14px;font-weight:600;padding:9px 16px;
+  }
+  .chip.link{border-color:#0a7a42;color:#0a7a42}
+  .chip[aria-pressed="true"]{background:#111;color:#fff}
+
   /* notes under the mock */
   .notes{max-width:680px;margin:88px auto 0}
   .notes h2{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
@@ -221,9 +319,9 @@
 
 <main class="wrap">
   <header class="hero">
-    <p class="kicker">Explore, with a free play tab</p>
-    <h1>Public fields near you. <span class="free">Free.</span></h1>
-    <p>Bookable fields stay where they are. Open public fields get their own tab on Explore, clearly marked free. Tap the tab and you see every public field in your area. <b>No $0 listings. Just Free.</b></p>
+    <p class="kicker">Explore, with a free drop-in tab</p>
+    <h1>Public fields near you. <span class="free">Free drop-in.</span></h1>
+    <p>Bookable fields stay where they are. Open public fields get their own tab on Explore, clearly marked free. Tap the tab and you see every public field in your area. <b>Where a price would go, it says Free drop-in.</b> Tap a field and you get a community calendar, not a checkout.</p>
   </header>
 
   <!-- Explore mock -->
@@ -250,13 +348,17 @@
 
       <div class="tabs" role="tablist" aria-label="Field type">
         <button class="tab" role="tab" id="tab-bookable" aria-selected="false" aria-controls="panel-bookable">Bookable fields</button>
-        <button class="tab" role="tab" id="tab-free" aria-selected="true" aria-controls="panel-free">Free play <span class="pill">Free</span></button>
+        <button class="tab" role="tab" id="tab-free" aria-selected="true" aria-controls="panel-free">Free drop-in <span class="pill">Free</span></button>
       </div>
     </div>
 
     <!-- Free play panel -->
     <div id="panel-free" role="tabpanel" aria-labelledby="tab-free">
       <p class="tab-note"><span class="count" id="freeCount">6 public fields near Arlington, VA</span><span>Open to the public for casual play when no permit is in use. No booking. No charge.</span></p>
+      <div class="happening">
+        <h3>Happening near you</h3>
+        <div class="happening-row" id="happeningRow"></div>
+      </div>
       <div class="grid" id="freeGrid"></div>
       <p class="empty" id="freeEmpty" hidden>No public fields match that search yet. Try Arlington.</p>
     </div>
@@ -265,6 +367,46 @@
     <div id="panel-bookable" role="tabpanel" aria-labelledby="tab-bookable" hidden>
       <p class="tab-note"><span class="count">Bookable on Fielder</span><span>Reserve a time, get approved, and the field is yours. Prices are per hour.</span></p>
       <div class="grid" id="bookableGrid"></div>
+    </div>
+
+    <!-- Public field listing: calendar and community feed, no checkout -->
+    <div id="panel-listing" hidden>
+      <div class="listing">
+        <button class="back" id="listingBack" type="button">&larr; All public fields</button>
+        <h2 id="listingTitle"></h2>
+        <p class="where" id="listingWhere"></p>
+        <div class="free-line"><b>Free drop-in</b><span>Casual play. No booking, no charge.</span></div>
+        <p class="not-permit"><b>This calendar is not a permit.</b> It is the community sharing who is going and when. Arlington County does not honor these blocks. Permit holders have priority, and organized games, practices, and special events still need a county permit.</p>
+
+        <h3 class="sec">Community calendar</h3>
+        <p class="sec-sub">Open times and pickup runs are reported by players, not the county. Tap an open slot to mark it and tell people what you are doing.</p>
+        <div class="days" id="dayRow" role="tablist" aria-label="Day"></div>
+        <div class="slots" id="slotList"></div>
+
+        <form class="composer" id="composer">
+          <p class="marking" id="markingLine">Pick an open slot above, then post what is happening.</p>
+          <label for="postName">Your name</label>
+          <input id="postName" type="text" placeholder="First name is fine" autocomplete="name" maxlength="40">
+          <label for="postText">What are you doing?</label>
+          <textarea id="postText" maxlength="280" placeholder="Pickup run, small sided, all levels welcome. Bring a dark and a light shirt. We need a keeper."></textarea>
+          <p class="hint"><span id="postHint">20 characters minimum, so people know what to expect.</span><span id="postCount">0 / 280</span></p>
+          <label for="postUrl">Group link, optional</label>
+          <input id="postUrl" type="url" placeholder="WhatsApp, Facebook, or pickup group link" inputmode="url">
+          <p class="hint"><span>Attach a link so people can join your group.</span><span id="urlHint"></span></p>
+          <button class="btn green" id="postButton" type="submit" disabled>Mark this slot and post</button>
+        </form>
+
+        <h3 class="sec">Who is playing here</h3>
+        <p class="sec-sub">Public posts from players at this field. Anyone can read them and say they are going.</p>
+        <div class="feed" id="feedList"></div>
+
+        <h3 class="sec">Field rules</h3>
+        <p class="sec-sub" id="listingFine"></p>
+        <div class="row" style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn" href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">Check county field rules</a>
+          <a class="btn solid" href="https://fielderusa.com">Need a guaranteed time? Book on Fielder</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -281,8 +423,8 @@
       </div>
       <div class="yes">
         <small>This</small>
-        <span class="line">Free · No booking</span>
-        <p>Plain words. It says what it costs and how it works, in the spot where a price would go.</p>
+        <span class="line">Free drop-in</span>
+        <p>Plain words. It says what it costs and how it works, in the spot where a price would go. Just show up and play.</p>
       </div>
     </div>
 
@@ -290,7 +432,7 @@
       <span class="spark" aria-hidden="true">&#10022;</span>
       <div>
         <h3>Free is the label, everywhere</h3>
-        <p>The tab carries a <b>Free</b> pill. Every card carries a <b>Free play</b> badge. The price line says <b>Free · No booking</b>. Nobody has to guess.</p>
+        <p>The tab carries a <b>Free</b> pill. Every card carries a <b>Free drop-in</b> badge. The price line says <b>Free drop-in</b>. Nobody has to guess.</p>
       </div>
     </div>
     <div class="point">
@@ -298,6 +440,27 @@
       <div>
         <h3>Separate tab, separate promise</h3>
         <p>Public fields never mix into bookable results. A free field is not a rental, and a rental is not free play. Keeping them apart protects both.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>The listing is a calendar, not a checkout</h3>
+        <p>Tap a public field and there is no price, no request button, no payment. Just the week: when the field looks open, when a permit is in use, and when people are already going.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>Mark a slot, post in public</h3>
+        <p>Anyone can mark an open slot and leave a public comment, with a <b>20 character minimum</b> so posts actually say something. Attach a WhatsApp, Facebook, or pickup group link. Multiple groups can mark the same time. It is a feed of who is playing where, when, and what they are doing.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="spark" aria-hidden="true">&#10022;</span>
+      <div>
+        <h3>Crowdsourced, and clear about it</h3>
+        <p>Availability comes from players reporting what they see. Every listing says it plainly: <b>this is not a permit</b>, and the county does not honor these blocks. The community coordinates. The county still runs the field.</p>
       </div>
     </div>
     <div class="point">
@@ -321,7 +484,7 @@
       <svg viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="2.5" width="26" height="35" rx="3"/><path d="M10 2.5v7h12v-7"/><path d="M10 37.5v-7h12v7"/><path d="M3 20h26"/><circle cx="16" cy="20" r="4.8" fill="#fff"/></svg>
       <span>fielder</span>
     </a>
-    <p>This is a concept page. The bookable fields above are live on Fielder today. The Arlington public fields are shown from public county information, as an example of the free play tab.</p>
+    <p>This is a concept page. The bookable fields above are live on Fielder today. The Arlington public fields are shown from public county information, as an example of the free drop-in tab.</p>
     <div class="row">
       <a class="btn solid" href="https://fielderusa.com">See the real product</a>
       <a class="btn" href="../../">Back to all prototypes</a>
@@ -336,7 +499,7 @@
     <div class="thumb" id="sheetThumb"></div>
     <h2 id="sheetTitle"></h2>
     <p class="where" id="sheetWhere"></p>
-    <div class="free-line" id="sheetFreeLine"><b>Free</b><span>Casual play. No booking, no charge.</span></div>
+    <div class="free-line" id="sheetFreeLine"><b>Free drop-in</b><span>Casual play. No booking, no charge.</span></div>
     <p class="body" id="sheetBody"></p>
     <p class="fine" id="sheetFine"></p>
     <div class="actions" id="sheetActions"></div>
@@ -403,11 +566,11 @@
   function renderFree(list){
     freeGrid.innerHTML = list.map(function(f, i){
       return '<button class="card" type="button" data-free="' + FREE_FIELDS.indexOf(f) + '">'
-        + '<span class="thumb" style="display:block"><span class="badge">Free play</span>' + fieldArt(f.tone) + '</span>'
+        + '<span class="thumb" style="display:block"><span class="badge">Free drop-in</span>' + fieldArt(f.tone) + '</span>'
         + '<h3>' + f.name + '</h3>'
         + '<p class="where">' + f.where + '</p>'
         + '<p class="meta">' + f.meta + '</p>'
-        + '<p class="price"><b class="free-word">Free</b> <span>· No booking</span></p>'
+        + '<p class="price"><b class="free-word">Free drop-in</b></p>'
         + '<p class="status">Open to the public when no permit is in use</p>'
         + '</button>';
     }).join("");
@@ -440,6 +603,7 @@
   var panelBookable = document.getElementById("panel-bookable");
 
   function selectTab(which){
+    document.getElementById("panel-listing").hidden = true;
     var free = which === "free";
     tabFree.setAttribute("aria-selected", free ? "true" : "false");
     tabBookable.setAttribute("aria-selected", free ? "false" : "true");
@@ -458,6 +622,229 @@
       return (f.name + " " + f.where).toLowerCase().indexOf(q) !== -1;
     }));
   });
+
+  /* community calendar and feed */
+  var DAYS = [
+    {label:"Fri", date:"Dec 18"}, {label:"Sat", date:"Dec 19"}, {label:"Sun", date:"Dec 20"},
+    {label:"Mon", date:"Dec 21"}, {label:"Tue", date:"Dec 22"}, {label:"Wed", date:"Dec 23"},
+    {label:"Thu", date:"Dec 24"}
+  ];
+  var SLOT_TEMPLATES = [
+    [{time:"3:00 to 5:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported. No permit seen."},
+     {time:"5:00 to 7:00 PM", kind:"open", what:"Open for drop-in", note:"Lights on. Community reported."},
+     {time:"7:00 to 9:00 PM", kind:"permit", what:"County permit in use", note:"Permit holders have priority."}],
+    [{time:"8:00 to 10:00 AM", kind:"open", what:"Open for drop-in", note:"Community reported. Usually quiet early."},
+     {time:"10:00 AM to 12:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
+     {time:"12:00 to 2:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
+     {time:"2:00 to 4:00 PM", kind:"permit", what:"County permit in use", note:"Permit holders have priority."},
+     {time:"4:00 to 6:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."}],
+    [{time:"9:00 to 11:00 AM", kind:"open", what:"Open for drop-in", note:"Community reported."},
+     {time:"11:00 AM to 1:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
+     {time:"4:00 to 6:00 PM", kind:"open", what:"Open for drop-in", note:"Community reported."},
+     {time:"6:00 to 8:00 PM", kind:"permit", what:"County permit in use", note:"Permit holders have priority."}]
+  ];
+  function slotsFor(dayIndex){
+    return SLOT_TEMPLATES[dayIndex % SLOT_TEMPLATES.length];
+  }
+
+  var POSTS = [
+    {id:1, field:0, day:1, time:"10:00 AM to 12:00 PM", name:"Maya", going:14,
+     text:"Saturday pickup, 7v7 if numbers hold. All levels welcome. Bring a dark and a light shirt, we will split teams there.",
+     linkLabel:"Join the WhatsApp group", link:"#"},
+    {id:2, field:0, day:2, time:"9:00 to 11:00 AM", name:"Priya", going:6,
+     text:"Small group training and finishing work, then a short game at the end. Cones and balls provided, just bring water.",
+     linkLabel:"", link:""},
+    {id:3, field:1, day:2, time:"4:00 to 6:00 PM", name:"Jordan", going:9,
+     text:"Sunday small sided run at Barcroft. We usually get two games going. New players welcome, say hi when you arrive.",
+     linkLabel:"Join the Facebook group", link:"#"},
+    {id:4, field:2, day:0, time:"5:00 to 7:00 PM", name:"Sam", going:8,
+     text:"After work run under the lights at Gunston. Casual pace, rotating subs, nobody sits for long. See you there.",
+     linkLabel:"Join the pickup group", link:"#"}
+  ];
+
+  var currentField = 0, currentDay = 1, selectedSlot = null;
+
+  function esc(t){
+    return String(t).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function initials(name){
+    return name.trim().split(/\s+/).map(function(w){ return w[0]; }).slice(0,2).join("").toUpperCase() || "?";
+  }
+
+  function renderHappening(){
+    document.getElementById("happeningRow").innerHTML = POSTS.map(function(post){
+      var f = FREE_FIELDS[post.field];
+      return '<button class="happen" type="button" data-happen="' + post.id + '">'
+        + '<p class="when">' + DAYS[post.day].label + ' ' + DAYS[post.day].date + ' · ' + post.time + '</p>'
+        + '<p class="what">' + esc(f.name) + '</p>'
+        + '<p class="who">' + esc(post.name) + ' and ' + post.going + ' going · Free drop-in</p>'
+        + '</button>';
+    }).join("");
+  }
+
+  function renderDays(){
+    document.getElementById("dayRow").innerHTML = DAYS.map(function(d, i){
+      return '<button class="day" type="button" role="tab" data-day="' + i + '" aria-selected="'
+        + (i === currentDay ? "true" : "false") + '"><small>' + d.label + '</small><b>'
+        + d.date.replace("Dec ", "") + '</b></button>';
+    }).join("");
+  }
+
+  function renderSlots(){
+    var html = slotsFor(currentDay).map(function(slot, i){
+      var posts = POSTS.filter(function(post){
+        return post.field === currentField && post.day === currentDay && post.time === slot.time;
+      });
+      var kind = slot.kind, what = slot.what, note = slot.note, tag = "";
+      if (posts.length) {
+        kind = "community";
+        var going = posts.reduce(function(n, post){ return n + post.going; }, 0);
+        what = posts.map(function(post){ return post.name + "'s group"; }).join(" + ");
+        note = going + " going so far. " + posts.length
+          + (posts.length === 1 ? " group has" : " groups have")
+          + " marked this time. Others can still drop in.";
+        tag = "Pickup";
+      } else if (kind === "open") {
+        tag = "Open";
+      } else {
+        tag = "Permit";
+      }
+      var selected = selectedSlot && selectedSlot.day === currentDay && selectedSlot.time === slot.time;
+      var disabled = kind === "permit" ? " disabled" : "";
+      return '<button class="slot ' + kind + (selected ? " selected" : "") + '" type="button" data-slot="' + i + '"' + disabled + '>'
+        + '<span class="time">' + slot.time.replace(" to ", "<small>to ") + '</small></span>'
+        + '<span class="what"><b>' + esc(what) + '</b><span>' + esc(note) + '</span></span>'
+        + '<span class="tag">' + tag + '</span></button>';
+    }).join("");
+    document.getElementById("slotList").innerHTML = html;
+  }
+
+  function renderFeed(){
+    var posts = POSTS.filter(function(post){ return post.field === currentField; });
+    var list = document.getElementById("feedList");
+    if (!posts.length) {
+      list.innerHTML = '<p class="sec-sub">No posts here yet. Mark an open slot above and be the first.</p>';
+      return;
+    }
+    list.innerHTML = posts.map(function(post){
+      return '<article class="post"><div class="post-head">'
+        + '<span class="avatar" aria-hidden="true">' + esc(initials(post.name)) + '</span>'
+        + '<span><b>' + esc(post.name) + '</b><span>'
+        + DAYS[post.day].label + ' ' + DAYS[post.day].date + ' · ' + post.time + ' · Free drop-in</span></span></div>'
+        + '<p>' + esc(post.text) + '</p>'
+        + '<div class="row">'
+        + '<button class="chip" type="button" data-going="' + post.id + '" aria-pressed="false">I am going · ' + post.going + '</button>'
+        + (post.link ? '<a class="chip link" href="' + esc(post.link) + '"'
+            + (post.link === "#" ? '' : ' target="_blank" rel="noopener"') + '>'
+            + esc(post.linkLabel || "Join the group") + '</a>' : '')
+        + '</div></article>';
+    }).join("");
+  }
+
+  function openListing(index){
+    currentField = index;
+    selectedSlot = null;
+    var f = FREE_FIELDS[index];
+    document.getElementById("listingTitle").textContent = f.name;
+    document.getElementById("listingWhere").textContent = f.address + " · " + f.meta;
+    document.getElementById("listingFine").textContent =
+      "Public information listing only. This field is not bookable on Fielder, and this listing does not imply a partnership with Arlington County or Arlington Public Schools. Organized games, practices, and special events require an Arlington County permit. Permit holders have priority. Check the county field schedule and contact DPR Facilities Scheduling for current rules.";
+    document.getElementById("markingLine").textContent = "Pick an open slot above, then post what is happening.";
+    panelFree.hidden = true;
+    panelBookable.hidden = true;
+    document.getElementById("panel-listing").hidden = false;
+    renderDays(); renderSlots(); renderFeed(); validatePost();
+    document.querySelector(".app").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  document.getElementById("listingBack").addEventListener("click", function(){
+    selectTab("free");
+    document.querySelector(".app").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  document.getElementById("dayRow").addEventListener("click", function(e){
+    var b = e.target.closest("[data-day]");
+    if (!b) return;
+    currentDay = Number(b.getAttribute("data-day"));
+    renderDays(); renderSlots();
+  });
+  document.getElementById("slotList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-slot]");
+    if (!b || b.disabled) return;
+    var slot = slotsFor(currentDay)[Number(b.getAttribute("data-slot"))];
+    selectedSlot = {day: currentDay, time: slot.time};
+    document.getElementById("markingLine").innerHTML =
+      "Marking <b>" + DAYS[currentDay].label + " " + DAYS[currentDay].date + ", " + slot.time
+      + "</b> at " + esc(FREE_FIELDS[currentField].name) + ". This is a public post, not a permit.";
+    renderSlots(); validatePost();
+    document.getElementById("composer").scrollIntoView({behavior:"smooth", block:"center"});
+    document.getElementById("postText").focus({preventScroll:true});
+  });
+  document.getElementById("happeningRow").addEventListener("click", function(e){
+    var b = e.target.closest("[data-happen]");
+    if (!b) return;
+    var post = POSTS.filter(function(x){ return x.id === Number(b.getAttribute("data-happen")); })[0];
+    if (post) { currentDay = post.day; openListing(post.field); }
+  });
+  document.getElementById("feedList").addEventListener("click", function(e){
+    var b = e.target.closest("[data-going]");
+    if (!b) return;
+    var post = POSTS.filter(function(x){ return x.id === Number(b.getAttribute("data-going")); })[0];
+    if (!post) return;
+    var on = b.getAttribute("aria-pressed") === "true";
+    post.going += on ? -1 : 1;
+    renderFeed(); renderSlots(); renderHappening();
+    var again = document.querySelector('[data-going="' + post.id + '"]');
+    if (again) again.setAttribute("aria-pressed", on ? "false" : "true");
+  });
+
+  var postText = document.getElementById("postText");
+  var postUrl = document.getElementById("postUrl");
+  function validUrl(v){
+    if (!v) return true;
+    try { var u = new URL(v); return u.protocol === "http:" || u.protocol === "https:"; }
+    catch (err) { return false; }
+  }
+  function validatePost(){
+    var len = postText.value.trim().length;
+    document.getElementById("postCount").textContent = postText.value.length + " / 280";
+    var hint = document.getElementById("postHint");
+    if (len === 0) { hint.textContent = "20 characters minimum, so people know what to expect."; hint.className = ""; }
+    else if (len < 20) { hint.textContent = (20 - len) + " more characters needed."; hint.className = "bad"; }
+    else { hint.textContent = "Good. People can see what is happening."; hint.className = ""; }
+    var urlOk = validUrl(postUrl.value.trim());
+    document.getElementById("urlHint").textContent = urlOk ? "" : "That link does not look right.";
+    document.getElementById("urlHint").className = urlOk ? "" : "bad";
+    document.getElementById("postButton").disabled = !(selectedSlot && len >= 20 && urlOk);
+  }
+  postText.addEventListener("input", validatePost);
+  postUrl.addEventListener("input", validatePost);
+
+  document.getElementById("composer").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!selectedSlot || postText.value.trim().length < 20) return;
+    var url = postUrl.value.trim();
+    var label = "";
+    if (url) {
+      var host = new URL(url).hostname.replace(/^www\./, "");
+      label = host.indexOf("whatsapp") !== -1 ? "Join the WhatsApp group"
+        : host.indexOf("facebook") !== -1 ? "Join the Facebook group"
+        : "Join the group";
+    }
+    POSTS.unshift({
+      id: Date.now(), field: currentField, day: selectedSlot.day, time: selectedSlot.time,
+      name: document.getElementById("postName").value.trim() || "A player",
+      going: 1, text: postText.value.trim(), linkLabel: label, link: url
+    });
+    postText.value = ""; postUrl.value = "";
+    renderSlots(); renderFeed(); renderHappening(); validatePost();
+    document.getElementById("markingLine").innerHTML =
+      "<b>Posted.</b> Your slot is on the community calendar and in the feed below. Remember, it is not a permit.";
+    document.getElementById("feedList").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  renderHappening();
 
   /* detail sheet */
   var scrim = document.getElementById("scrim");
@@ -490,18 +877,7 @@
   freeGrid.addEventListener("click", function(e){
     var card = e.target.closest("[data-free]");
     if (!card) return;
-    var f = FREE_FIELDS[Number(card.getAttribute("data-free"))];
-    openSheet({
-      thumb: '<span class="badge">Free play</span>' + fieldArt(f.tone),
-      title: f.name,
-      where: f.address,
-      free: true,
-      body: "This is a public field. For casual play, just show up when no permit is in use. There is nothing to book and nothing to pay.",
-      fine: "Public information listing only. This field is not bookable on Fielder, and this listing does not imply a partnership with Arlington County or Arlington Public Schools. Organized games, practices, and special events require an Arlington County permit. Permit holders have priority.",
-      actions:
-        '<a class="btn green" href="https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Rentals/Athletic-Fields">Check county field rules</a>'
-        + '<a class="btn" href="https://fielderusa.com">Need a guaranteed time? Book on Fielder</a>'
-    });
+    openListing(Number(card.getAttribute("data-free")));
   });
 
   bookableGrid.addEventListener("click", function(e){
